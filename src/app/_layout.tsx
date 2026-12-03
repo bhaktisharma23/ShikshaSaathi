@@ -11,6 +11,9 @@ import { NotoSans_700Bold } from '@expo-google-fonts/noto-sans/700Bold';
 import { NotoSansDevanagari_400Regular } from '@expo-google-fonts/noto-sans-devanagari/400Regular';
 import { NotoSansDevanagari_600SemiBold } from '@expo-google-fonts/noto-sans-devanagari/600SemiBold';
 import { NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari/700Bold';
+import { NotoSansKannada_400Regular } from '@expo-google-fonts/noto-sans-kannada/400Regular';
+import { NotoSansKannada_600SemiBold } from '@expo-google-fonts/noto-sans-kannada/600SemiBold';
+import { NotoSansKannada_700Bold } from '@expo-google-fonts/noto-sans-kannada/700Bold';
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -46,6 +49,9 @@ export default function RootLayout() {
     NotoSansDevanagari_400Regular,
     NotoSansDevanagari_600SemiBold,
     NotoSansDevanagari_700Bold,
+    NotoSansKannada_400Regular,
+    NotoSansKannada_600SemiBold,
+    NotoSansKannada_700Bold,
   });
 
   useEffect(() => {

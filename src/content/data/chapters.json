@@ -1,0 +1,423 @@
+{
+  "academicYear": "2026-27",
+  "sourceNote": "Chapter numbers, English titles and book parts were checked against the official KTBS 2026-27 English-medium textbook PDFs (textbooks.karnataka.gov.in) on 2026-12-04. Kannada and Hindi titles and all summaries were written for this app and still need a teacher to check them against the Kannada-medium textbooks.",
+  "translationsVerified": false,
+  "chapters": [
+    {
+      "id": "math-ch01", "subjectId": "maths", "number": 1, "part": 1,
+      "title": { "en": "Patterns in Mathematics", "kn": "ಗಣಿತದಲ್ಲಿ ಮಾದರಿಗಳು", "hi": "गणित में पैटर्न" },
+      "summary": {
+        "en": "Number sequences, shape sequences and the patterns that connect them, such as triangular and square numbers.",
+        "kn": "ಸಂಖ್ಯಾ ಶ್ರೇಣಿಗಳು, ಆಕೃತಿ ಶ್ರೇಣಿಗಳು ಮತ್ತು ತ್ರಿಕೋನ ಹಾಗೂ ವರ್ಗ ಸಂಖ್ಯೆಗಳಂತಹ ಅವುಗಳನ್ನು ಜೋಡಿಸುವ ಮಾದರಿಗಳು.",
+        "hi": "संख्या अनुक्रम, आकृति अनुक्रम और उन्हें जोड़ने वाले पैटर्न, जैसे त्रिकोणीय और वर्ग संख्याएँ।"
+      }
+    },
+    {
+      "id": "math-ch02", "subjectId": "maths", "number": 2, "part": 1,
+      "title": { "en": "Lines and Angles", "kn": "ರೇಖೆಗಳು ಮತ್ತು ಕೋನಗಳು", "hi": "रेखाएँ और कोण" },
+      "summary": {
+        "en": "Points, lines, line segments and rays; naming, comparing and measuring angles with a protractor.",
+        "kn": "ಬಿಂದು, ರೇಖೆ, ರೇಖಾಖಂಡ ಮತ್ತು ಕಿರಣ; ಕೋನಗಳನ್ನು ಹೆಸರಿಸುವುದು, ಹೋಲಿಸುವುದು ಮತ್ತು ಕೋನಮಾಪಕದಿಂದ ಅಳೆಯುವುದು.",
+        "hi": "बिंदु, रेखा, रेखाखंड और किरण; कोणों का नामकरण, तुलना और चाँदे से मापन।"
+      }
+    },
+    {
+      "id": "math-ch03", "subjectId": "maths", "number": 3, "part": 1,
+      "title": { "en": "Number Play", "kn": "ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಆಟ", "hi": "संख्याओं के साथ खेल" },
+      "summary": {
+        "en": "Playing with numbers: supercells, palindromes, digit sums, the Kaprekar number and estimating large numbers.",
+        "kn": "ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಆಟ: ಸೂಪರ್‌ಸೆಲ್‌ಗಳು, ಪಾಲಿಂಡ್ರೋಮ್‌ಗಳು, ಅಂಕಿಗಳ ಮೊತ್ತ, ಕಾಪ್ರೇಕರ್ ಸಂಖ್ಯೆ ಮತ್ತು ದೊಡ್ಡ ಸಂಖ್ಯೆಗಳ ಅಂದಾಜು.",
+        "hi": "संख्याओं के साथ खेल: सुपरसेल, पैलिंड्रोम, अंकों का योग, काप्रेकर संख्या और बड़ी संख्याओं का अनुमान।"
+      }
+    },
+    {
+      "id": "math-ch04", "subjectId": "maths", "number": 4, "part": 1,
+      "title": { "en": "Data Handling and Presentation", "kn": "ದತ್ತಾಂಶ ನಿರ್ವಹಣೆ ಮತ್ತು ಪ್ರಸ್ತುತಿ", "hi": "आँकड़ों का प्रबंधन और प्रस्तुतीकरण" },
+      "summary": {
+        "en": "Collecting and organising data with tally marks, and showing it as pictographs and bar graphs.",
+        "kn": "ಗೆರೆ ಗುರುತುಗಳಿಂದ ದತ್ತಾಂಶ ಸಂಗ್ರಹಿಸಿ ಜೋಡಿಸುವುದು, ಮತ್ತು ಚಿತ್ರಾಲೇಖ ಹಾಗೂ ಸ್ತಂಭಾಲೇಖಗಳಾಗಿ ತೋರಿಸುವುದು.",
+        "hi": "मिलान चिह्नों से आँकड़े इकट्ठा करना और व्यवस्थित करना, और उन्हें चित्रालेख व दंड आलेख में दिखाना।"
+      }
+    },
+    {
+      "id": "math-ch05", "subjectId": "maths", "number": 5, "part": 1,
+      "title": { "en": "Prime Time", "kn": "ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆಗಳ ಸಮಯ", "hi": "अभाज्य समय" },
+      "summary": {
+        "en": "Factors, multiples, prime and composite numbers, co-primes, prime factorisation and divisibility tests.",
+        "kn": "ಅಪವರ್ತನಗಳು, ಅಪವರ್ತ್ಯಗಳು, ಅವಿಭಾಜ್ಯ ಮತ್ತು ಸಂಯುಕ್ತ ಸಂಖ್ಯೆಗಳು, ಸಹ-ಅವಿಭಾಜ್ಯಗಳು, ಅವಿಭಾಜ್ಯ ಅಪವರ್ತನೀಕರಣ ಮತ್ತು ಭಾಜ್ಯತಾ ಪರೀಕ್ಷೆಗಳು.",
+        "hi": "गुणनखंड, गुणज, अभाज्य और भाज्य संख्याएँ, सह-अभाज्य, अभाज्य गुणनखंडन और विभाज्यता की जाँच।"
+      }
+    },
+    {
+      "id": "math-ch06", "subjectId": "maths", "number": 6, "part": 2,
+      "title": { "en": "Perimeter and Area", "kn": "ಸುತ್ತಳತೆ ಮತ್ತು ವಿಸ್ತೀರ್ಣ", "hi": "परिमाप और क्षेत्रफल" },
+      "summary": {
+        "en": "Finding the perimeter and area of rectangles, squares and other shapes, and comparing the two ideas.",
+        "kn": "ಆಯತ, ಚೌಕ ಮತ್ತು ಇತರ ಆಕೃತಿಗಳ ಸುತ್ತಳತೆ ಮತ್ತು ವಿಸ್ತೀರ್ಣ ಕಂಡುಹಿಡಿಯುವುದು, ಹಾಗೂ ಎರಡನ್ನೂ ಹೋಲಿಸುವುದು.",
+        "hi": "आयत, वर्ग और अन्य आकृतियों का परिमाप और क्षेत्रफल निकालना, और दोनों की तुलना करना।"
+      }
+    },
+    {
+      "id": "math-ch07", "subjectId": "maths", "number": 7, "part": 2,
+      "title": { "en": "Fractions", "kn": "ಭಿನ್ನರಾಶಿಗಳು", "hi": "भिन्न" },
+      "summary": {
+        "en": "Fractional units, fractions on the number line, equivalent fractions, comparing, adding and subtracting fractions.",
+        "kn": "ಭಿನ್ನರಾಶಿ ಘಟಕಗಳು, ಸಂಖ್ಯಾರೇಖೆಯ ಮೇಲೆ ಭಿನ್ನರಾಶಿಗಳು, ಸಮಾನ ಭಿನ್ನರಾಶಿಗಳು, ಭಿನ್ನರಾಶಿಗಳ ಹೋಲಿಕೆ, ಸಂಕಲನ ಮತ್ತು ವ್ಯವಕಲನ.",
+        "hi": "भिन्नात्मक इकाइयाँ, संख्या रेखा पर भिन्न, तुल्य भिन्न, भिन्नों की तुलना, जोड़ और घटाव।"
+      }
+    },
+    {
+      "id": "math-ch08", "subjectId": "maths", "number": 8, "part": 2,
+      "title": { "en": "Playing with Constructions", "kn": "ರಚನೆಗಳೊಂದಿಗೆ ಆಟ", "hi": "रचनाओं के साथ खेल" },
+      "summary": {
+        "en": "Drawing circles, arcs, squares and rectangles with a compass and ruler, and making designs from them.",
+        "kn": "ಕೈವಾರ ಮತ್ತು ಅಳತೆಪಟ್ಟಿಯಿಂದ ವೃತ್ತ, ಕಂಸ, ಚೌಕ ಮತ್ತು ಆಯತಗಳನ್ನು ರಚಿಸಿ ಅವುಗಳಿಂದ ವಿನ್ಯಾಸಗಳನ್ನು ಮಾಡುವುದು.",
+        "hi": "परकार और पैमाने से वृत्त, चाप, वर्ग और आयत बनाना, और उनसे डिज़ाइन बनाना।"
+      }
+    },
+    {
+      "id": "math-ch09", "subjectId": "maths", "number": 9, "part": 2,
+      "title": { "en": "Symmetry", "kn": "ಸಮಮಿತಿ", "hi": "सममिति" },
+      "summary": {
+        "en": "Lines of symmetry and rotational symmetry in shapes, letters and designs from everyday life.",
+        "kn": "ಆಕೃತಿಗಳು, ಅಕ್ಷರಗಳು ಮತ್ತು ದೈನಂದಿನ ವಿನ್ಯಾಸಗಳಲ್ಲಿ ಸಮಮಿತಿ ರೇಖೆಗಳು ಮತ್ತು ಆವರ್ತನ ಸಮಮಿತಿ.",
+        "hi": "आकृतियों, अक्षरों और रोज़मर्रा के डिज़ाइनों में सममिति रेखाएँ और घूर्णन सममिति।"
+      }
+    },
+    {
+      "id": "math-ch10", "subjectId": "maths", "number": 10, "part": 2,
+      "title": { "en": "The Other Side of Zero", "kn": "ಸೊನ್ನೆಯ ಇನ್ನೊಂದು ಬದಿ", "hi": "शून्य का दूसरा पक्ष" },
+      "summary": {
+        "en": "Negative numbers and integers, using lifts, tokens and the number line to add and subtract them.",
+        "kn": "ಋಣ ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಪೂರ್ಣಾಂಕಗಳು; ಲಿಫ್ಟ್, ಟೋಕನ್ ಮತ್ತು ಸಂಖ್ಯಾರೇಖೆ ಬಳಸಿ ಅವುಗಳ ಸಂಕಲನ ಮತ್ತು ವ್ಯವಕಲನ.",
+        "hi": "ऋणात्मक संख्याएँ और पूर्णांक; लिफ़्ट, टोकन और संख्या रेखा से उन्हें जोड़ना और घटाना।"
+      }
+    },
+
+    {
+      "id": "sci-ch01", "subjectId": "science", "number": 1, "part": 1,
+      "title": { "en": "The Wonderful World of Science", "kn": "ವಿಜ್ಞಾನದ ಅದ್ಭುತ ಪ್ರಪಂಚ", "hi": "विज्ञान का अद्भुत संसार" },
+      "summary": {
+        "en": "Science as a way of observing, asking questions and finding out by doing. This chapter has no assessment.",
+        "kn": "ಗಮನಿಸುವ, ಪ್ರಶ್ನೆ ಕೇಳುವ ಮತ್ತು ಮಾಡಿ ಕಲಿಯುವ ವಿಧಾನವಾಗಿ ವಿಜ್ಞಾನ. ಈ ಅಧ್ಯಾಯಕ್ಕೆ ಮೌಲ್ಯಮಾಪನ ಇಲ್ಲ.",
+        "hi": "देखने, प्रश्न पूछने और करके सीखने के तरीके के रूप में विज्ञान। इस अध्याय में मूल्यांकन नहीं है।"
+      }
+    },
+    {
+      "id": "sci-ch02", "subjectId": "science", "number": 2, "part": 1,
+      "title": { "en": "Diversity in the Living World", "kn": "ಜೀವ ಜಗತ್ತಿನಲ್ಲಿ ವೈವಿಧ್ಯತೆ", "hi": "सजीव जगत में विविधता" },
+      "summary": {
+        "en": "Grouping plants and animals by their features, types of roots and leaf venation, and adaptations to habitats.",
+        "kn": "ಸಸ್ಯ ಮತ್ತು ಪ್ರಾಣಿಗಳನ್ನು ಲಕ್ಷಣಗಳ ಆಧಾರದಲ್ಲಿ ಗುಂಪು ಮಾಡುವುದು, ಬೇರುಗಳ ವಿಧಗಳು, ಎಲೆಯ ನಾಳವಿನ್ಯಾಸ ಮತ್ತು ಆವಾಸಕ್ಕೆ ಹೊಂದಾಣಿಕೆ.",
+        "hi": "पौधों और जंतुओं को उनके लक्षणों से समूहों में बाँटना, जड़ों के प्रकार, पत्तियों का शिरा-विन्यास और आवास के प्रति अनुकूलन।"
+      }
+    },
+    {
+      "id": "sci-ch03", "subjectId": "science", "number": 3, "part": 1,
+      "title": { "en": "Mindful Eating: A Path to a Healthy Body", "kn": "ಜಾಗರೂಕ ಆಹಾರ ಸೇವನೆ: ಆರೋಗ್ಯಕರ ದೇಹಕ್ಕೆ ದಾರಿ", "hi": "सचेत भोजन: स्वस्थ शरीर का मार्ग" },
+      "summary": {
+        "en": "Food across regions, nutrients and their functions, simple food tests, balanced diet and deficiency diseases.",
+        "kn": "ಪ್ರದೇಶಗಳಾದ್ಯಂತ ಆಹಾರ, ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ಅವುಗಳ ಕಾರ್ಯ, ಸರಳ ಆಹಾರ ಪರೀಕ್ಷೆಗಳು, ಸಮತೋಲಿತ ಆಹಾರ ಮತ್ತು ಕೊರತೆಯ ರೋಗಗಳು.",
+        "hi": "विभिन्न क्षेत्रों का भोजन, पोषक तत्व और उनके कार्य, सरल भोजन परीक्षण, संतुलित आहार और कमी से होने वाले रोग।"
+      }
+    },
+    {
+      "id": "sci-ch04", "subjectId": "science", "number": 4, "part": 1,
+      "title": { "en": "Exploring Magnets", "kn": "ಕಾಂತಗಳ ಅನ್ವೇಷಣೆ", "hi": "चुंबकों की खोज" },
+      "summary": {
+        "en": "Magnetic and non-magnetic materials, poles of a magnet, attraction and repulsion, and the compass.",
+        "kn": "ಕಾಂತೀಯ ಮತ್ತು ಅಕಾಂತೀಯ ವಸ್ತುಗಳು, ಕಾಂತದ ಧ್ರುವಗಳು, ಆಕರ್ಷಣೆ ಮತ್ತು ವಿಕರ್ಷಣೆ, ಹಾಗೂ ದಿಕ್ಸೂಚಿ.",
+        "hi": "चुंबकीय और अचुंबकीय पदार्थ, चुंबक के ध्रुव, आकर्षण और प्रतिकर्षण, और कंपास।"
+      }
+    },
+    {
+      "id": "sci-ch05", "subjectId": "science", "number": 5, "part": 1,
+      "title": { "en": "Measurement of Length and Motion", "kn": "ಉದ್ದದ ಅಳತೆ ಮತ್ತು ಚಲನೆ", "hi": "लंबाई और गति का मापन" },
+      "summary": {
+        "en": "Why standard units are needed, measuring length correctly with a scale, and types of motion.",
+        "kn": "ಪ್ರಮಾಣಿತ ಏಕಮಾನಗಳ ಅಗತ್ಯ, ಅಳತೆಪಟ್ಟಿಯಿಂದ ಉದ್ದವನ್ನು ಸರಿಯಾಗಿ ಅಳೆಯುವುದು ಮತ್ತು ಚಲನೆಯ ವಿಧಗಳು.",
+        "hi": "मानक इकाइयों की आवश्यकता, पैमाने से लंबाई सही मापना, और गति के प्रकार।"
+      }
+    },
+    {
+      "id": "sci-ch06", "subjectId": "science", "number": 6, "part": 1,
+      "title": { "en": "Materials Around Us", "kn": "ನಮ್ಮ ಸುತ್ತಲಿನ ವಸ್ತುಗಳು", "hi": "हमारे आसपास के पदार्थ" },
+      "summary": {
+        "en": "Grouping objects by the materials they are made of, and properties such as hardness, lustre, solubility and transparency.",
+        "kn": "ವಸ್ತುಗಳು ಯಾವುದರಿಂದ ಮಾಡಲ್ಪಟ್ಟಿವೆ ಎಂಬುದರ ಆಧಾರದಲ್ಲಿ ಗುಂಪು ಮಾಡುವುದು, ಮತ್ತು ಗಡಸುತನ, ಹೊಳಪು, ವಿಲೇಯತೆ, ಪಾರದರ್ಶಕತೆಯಂತಹ ಗುಣಗಳು.",
+        "hi": "वस्तुओं को उनके पदार्थ के आधार पर समूहों में बाँटना, और कठोरता, चमक, घुलनशीलता व पारदर्शिता जैसे गुण।"
+      }
+    },
+    {
+      "id": "sci-ch07", "subjectId": "science", "number": 7, "part": 2,
+      "title": { "en": "Temperature and its Measurement", "kn": "ತಾಪ ಮತ್ತು ಅದರ ಅಳತೆ", "hi": "ताप और उसका मापन" },
+      "summary": {
+        "en": "Hot and cold, why touch is not reliable, and reading clinical and laboratory thermometers safely.",
+        "kn": "ಬಿಸಿ ಮತ್ತು ತಣ್ಣಗೆ, ಸ್ಪರ್ಶ ಏಕೆ ನಂಬಲರ್ಹವಲ್ಲ, ಮತ್ತು ವೈದ್ಯಕೀಯ ಹಾಗೂ ಪ್ರಯೋಗಾಲಯ ಉಷ್ಣಮಾಪಕಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಓದುವುದು.",
+        "hi": "गर्म और ठंडा, स्पर्श पर भरोसा क्यों नहीं, और डॉक्टरी व प्रयोगशाला तापमापी को सुरक्षित रूप से पढ़ना।"
+      }
+    },
+    {
+      "id": "sci-ch08", "subjectId": "science", "number": 8, "part": 2,
+      "title": { "en": "A Journey through States of Water", "kn": "ನೀರಿನ ಸ್ಥಿತಿಗಳ ಮೂಲಕ ಒಂದು ಪಯಣ", "hi": "जल की अवस्थाओं की यात्रा" },
+      "summary": {
+        "en": "Ice, water and water vapour; melting, freezing, evaporation and condensation in daily life.",
+        "kn": "ಮಂಜುಗಡ್ಡೆ, ನೀರು ಮತ್ತು ನೀರಾವಿ; ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಕರಗುವಿಕೆ, ಘನೀಭವನ, ಆವಿಯಾಗುವಿಕೆ ಮತ್ತು ಸಾಂದ್ರೀಕರಣ.",
+        "hi": "बर्फ़, पानी और जलवाष्प; दैनिक जीवन में पिघलना, जमना, वाष्पीकरण और संघनन।"
+      }
+    },
+    {
+      "id": "sci-ch09", "subjectId": "science", "number": 9, "part": 2,
+      "title": { "en": "Methods of Separation in Everyday Life", "kn": "ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಬೇರ್ಪಡಿಸುವ ವಿಧಾನಗಳು", "hi": "दैनिक जीवन में पृथक्करण की विधियाँ" },
+      "summary": {
+        "en": "Separating mixtures by handpicking, threshing, winnowing, sieving, sedimentation, decantation, filtration and evaporation.",
+        "kn": "ಕೈಯಿಂದ ಆರಿಸುವುದು, ಒಕ್ಕಣೆ, ತೂರುವಿಕೆ, ಜರಡಿ ಹಿಡಿಯುವುದು, ತಳಸೇರಿಸುವಿಕೆ, ಬಸಿಯುವಿಕೆ, ಸೋಸುವಿಕೆ ಮತ್ತು ಆವಿಯಾಗಿಸುವಿಕೆಯಿಂದ ಮಿಶ್ರಣಗಳನ್ನು ಬೇರ್ಪಡಿಸುವುದು.",
+        "hi": "हाथ से चुनना, थ्रेशिंग, फटकना, छानना, अवसादन, निस्तारण, निस्यंदन और वाष्पीकरण से मिश्रणों को अलग करना।"
+      }
+    },
+    {
+      "id": "sci-ch10", "subjectId": "science", "number": 10, "part": 2,
+      "title": { "en": "Living Creatures: Exploring their Characteristics", "kn": "ಜೀವಿಗಳು: ಅವುಗಳ ಲಕ್ಷಣಗಳ ಅನ್ವೇಷಣೆ", "hi": "सजीव: उनके लक्षणों की खोज" },
+      "summary": {
+        "en": "What makes something living: growth, movement, breathing, response, reproduction and life cycles.",
+        "kn": "ಜೀವಿಯ ಲಕ್ಷಣಗಳು: ಬೆಳವಣಿಗೆ, ಚಲನೆ, ಉಸಿರಾಟ, ಪ್ರತಿಕ್ರಿಯೆ, ಸಂತಾನೋತ್ಪತ್ತಿ ಮತ್ತು ಜೀವನ ಚಕ್ರ.",
+        "hi": "सजीव की पहचान: वृद्धि, गति, श्वसन, अनुक्रिया, प्रजनन और जीवन चक्र।"
+      }
+    },
+    {
+      "id": "sci-ch11", "subjectId": "science", "number": 11, "part": 2,
+      "title": { "en": "Nature's Treasures", "kn": "ಪ್ರಕೃತಿಯ ಸಂಪತ್ತು", "hi": "प्रकृति के खज़ाने" },
+      "summary": {
+        "en": "Air, water, sunlight, soil, rocks, minerals and forests as natural resources, and using them wisely.",
+        "kn": "ಗಾಳಿ, ನೀರು, ಸೂರ್ಯನ ಬೆಳಕು, ಮಣ್ಣು, ಶಿಲೆಗಳು, ಖನಿಜಗಳು ಮತ್ತು ಕಾಡುಗಳು ನೈಸರ್ಗಿಕ ಸಂಪನ್ಮೂಲಗಳಾಗಿ, ಹಾಗೂ ಅವುಗಳ ವಿವೇಕಯುತ ಬಳಕೆ.",
+        "hi": "वायु, जल, सूर्य का प्रकाश, मिट्टी, चट्टानें, खनिज और वन प्राकृतिक संसाधनों के रूप में, और उनका समझदारी से उपयोग।"
+      }
+    },
+    {
+      "id": "sci-ch12", "subjectId": "science", "number": 12, "part": 2,
+      "title": { "en": "Beyond Earth", "kn": "ಭೂಮಿಯ ಆಚೆ", "hi": "पृथ्वी से परे" },
+      "summary": {
+        "en": "Stars, constellations, the Solar System, the Moon and observing the night sky.",
+        "kn": "ನಕ್ಷತ್ರಗಳು, ನಕ್ಷತ್ರಪುಂಜಗಳು, ಸೌರವ್ಯೂಹ, ಚಂದ್ರ ಮತ್ತು ರಾತ್ರಿ ಆಕಾಶದ ವೀಕ್ಷಣೆ.",
+        "hi": "तारे, तारामंडल, सौरमंडल, चंद्रमा और रात के आकाश का अवलोकन।"
+      }
+    },
+
+    {
+      "id": "sst-ch01", "subjectId": "social-science", "number": 1, "part": 1, "section": "history",
+      "title": { "en": "Introduction to History and Pre-historic Society", "kn": "ಇತಿಹಾಸದ ಪರಿಚಯ ಮತ್ತು ಪ್ರಾಗೈತಿಹಾಸಿಕ ಸಮಾಜ", "hi": "इतिहास का परिचय और प्रागैतिहासिक समाज" },
+      "summary": {
+        "en": "What history is, its sources, and human life in the Old, Middle and New Stone Ages and the Metal Age.",
+        "kn": "ಇತಿಹಾಸ ಎಂದರೇನು, ಅದರ ಆಧಾರಗಳು, ಮತ್ತು ಹಳೆಯ, ಮಧ್ಯ ಹಾಗೂ ಹೊಸ ಶಿಲಾಯುಗ ಮತ್ತು ಲೋಹಯುಗದಲ್ಲಿ ಮಾನವ ಜೀವನ.",
+        "hi": "इतिहास क्या है, उसके स्रोत, और पुरापाषाण, मध्यपाषाण, नवपाषाण तथा धातु युग में मानव जीवन।"
+      }
+    },
+    {
+      "id": "sst-ch02", "subjectId": "social-science", "number": 2, "part": 1, "section": "history",
+      "title": { "en": "India – Our Pride", "kn": "ಭಾರತ – ನಮ್ಮ ಹೆಮ್ಮೆ", "hi": "भारत – हमारा गौरव" },
+      "summary": {
+        "en": "The values Indians stood for and their contributions and achievements in many fields.",
+        "kn": "ಭಾರತೀಯರು ಎತ್ತಿಹಿಡಿದ ಮೌಲ್ಯಗಳು ಮತ್ತು ವಿವಿಧ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಅವರ ಕೊಡುಗೆ ಹಾಗೂ ಸಾಧನೆಗಳು.",
+        "hi": "भारतीयों द्वारा अपनाए गए मूल्य और अनेक क्षेत्रों में उनका योगदान व उपलब्धियाँ।"
+      }
+    },
+    {
+      "id": "sst-ch03", "subjectId": "social-science", "number": 3, "part": 1, "section": "history",
+      "title": { "en": "Our Pride Our State – Karnataka", "kn": "ನಮ್ಮ ಹೆಮ್ಮೆ ನಮ್ಮ ರಾಜ್ಯ – ಕರ್ನಾಟಕ", "hi": "हमारा गौरव हमारा राज्य – कर्नाटक" },
+      "summary": {
+        "en": "Karnataka's four revenue divisions, with their rivers, crops, products, industries and heritage.",
+        "kn": "ಕರ್ನಾಟಕದ ನಾಲ್ಕು ಕಂದಾಯ ವಿಭಾಗಗಳು, ಅವುಗಳ ನದಿಗಳು, ಬೆಳೆಗಳು, ಉತ್ಪನ್ನಗಳು, ಕೈಗಾರಿಕೆಗಳು ಮತ್ತು ಪರಂಪರೆ.",
+        "hi": "कर्नाटक के चार राजस्व संभाग, उनकी नदियाँ, फ़सलें, उत्पाद, उद्योग और विरासत।"
+      }
+    },
+    {
+      "id": "sst-ch04", "subjectId": "social-science", "number": 4, "part": 1, "section": "history",
+      "title": { "en": "The Culture of the Vedic Period", "kn": "ವೇದಕಾಲದ ಸಂಸ್ಕೃತಿ", "hi": "वैदिक काल की संस्कृति" },
+      "summary": {
+        "en": "The Vedas, and how society, economy, politics and religion differed between the early and later Vedic periods.",
+        "kn": "ವೇದಗಳು, ಮತ್ತು ಪೂರ್ವ ಹಾಗೂ ಉತ್ತರ ವೇದಕಾಲದ ಸಾಮಾಜಿಕ, ಆರ್ಥಿಕ, ರಾಜಕೀಯ ಮತ್ತು ಧಾರ್ಮಿಕ ವ್ಯವಸ್ಥೆಗಳ ವ್ಯತ್ಯಾಸಗಳು.",
+        "hi": "वेद, और पूर्व वैदिक तथा उत्तर वैदिक काल की सामाजिक, आर्थिक, राजनीतिक व धार्मिक व्यवस्थाओं में अंतर।"
+      }
+    },
+    {
+      "id": "sst-ch05", "subjectId": "social-science", "number": 5, "part": 1, "section": "history",
+      "title": { "en": "Rise of New Religions", "kn": "ಹೊಸ ಧರ್ಮಗಳ ಉದಯ", "hi": "नए धर्मों का उदय" },
+      "summary": {
+        "en": "The life and teachings of Gautama Buddha and Mahaveera, and the Sixteen Mahajanapadas.",
+        "kn": "ಗೌತಮ ಬುದ್ಧ ಮತ್ತು ಮಹಾವೀರರ ಜೀವನ ಹಾಗೂ ಬೋಧನೆಗಳು, ಮತ್ತು ಹದಿನಾರು ಮಹಾಜನಪದಗಳು.",
+        "hi": "गौतम बुद्ध और महावीर का जीवन व उपदेश, और सोलह महाजनपद।"
+      }
+    },
+    {
+      "id": "sst-ch06", "subjectId": "social-science", "number": 6, "part": 1, "section": "history",
+      "title": { "en": "Ancient Dynasties of South India", "kn": "ದಕ್ಷಿಣ ಭಾರತದ ಪ್ರಾಚೀನ ರಾಜಮನೆತನಗಳು", "hi": "दक्षिण भारत के प्राचीन राजवंश" },
+      "summary": {
+        "en": "The Sangam age, Satavahanas, Kadambas, Gangas, Chalukyas, Pallavas, Rashtrakutas, Hoysalas and their achievements.",
+        "kn": "ಸಂಗಂ ಯುಗ, ಶಾತವಾಹನರು, ಕದಂಬರು, ಗಂಗರು, ಚಾಲುಕ್ಯರು, ಪಲ್ಲವರು, ರಾಷ್ಟ್ರಕೂಟರು, ಹೊಯ್ಸಳರು ಮತ್ತು ಅವರ ಸಾಧನೆಗಳು.",
+        "hi": "संगम युग, सातवाहन, कदंब, गंग, चालुक्य, पल्लव, राष्ट्रकूट, होयसल और उनकी उपलब्धियाँ।"
+      }
+    },
+    {
+      "id": "sst-ch07", "subjectId": "social-science", "number": 7, "part": 1, "section": "civics",
+      "title": { "en": "Citizen and Citizenship", "kn": "ನಾಗರಿಕ ಮತ್ತು ಪೌರತ್ವ", "hi": "नागरिक और नागरिकता" },
+      "summary": {
+        "en": "Who is a citizen, how citizenship is gained and lost, and the qualities of a good citizen.",
+        "kn": "ನಾಗರಿಕ ಯಾರು, ಪೌರತ್ವವನ್ನು ಹೇಗೆ ಪಡೆಯಲಾಗುತ್ತದೆ ಮತ್ತು ಕಳೆದುಕೊಳ್ಳಲಾಗುತ್ತದೆ, ಹಾಗೂ ಉತ್ತಮ ನಾಗರಿಕನ ಗುಣಗಳು.",
+        "hi": "नागरिक कौन है, नागरिकता कैसे मिलती है और कैसे समाप्त होती है, और अच्छे नागरिक के गुण।"
+      }
+    },
+    {
+      "id": "sst-ch08", "subjectId": "social-science", "number": 8, "part": 1, "section": "civics",
+      "title": { "en": "Our Constitution", "kn": "ನಮ್ಮ ಸಂವಿಧಾನ", "hi": "हमारा संविधान" },
+      "summary": {
+        "en": "The meaning, importance, making and main features of the Constitution of India.",
+        "kn": "ಭಾರತದ ಸಂವಿಧಾನದ ಅರ್ಥ, ಮಹತ್ವ, ರಚನೆ ಮತ್ತು ಪ್ರಮುಖ ಲಕ್ಷಣಗಳು.",
+        "hi": "भारत के संविधान का अर्थ, महत्व, निर्माण और मुख्य विशेषताएँ।"
+      }
+    },
+    {
+      "id": "sst-ch09", "subjectId": "social-science", "number": 9, "part": 1, "section": "civics",
+      "title": { "en": "Types of Government", "kn": "ಸರ್ಕಾರದ ವಿಧಗಳು", "hi": "सरकार के प्रकार" },
+      "summary": {
+        "en": "Different forms of government and how they compare.",
+        "kn": "ಸರ್ಕಾರದ ವಿವಿಧ ರೂಪಗಳು ಮತ್ತು ಅವುಗಳ ಹೋಲಿಕೆ.",
+        "hi": "सरकार के विभिन्न रूप और उनकी तुलना।"
+      }
+    },
+    {
+      "id": "sst-ch10", "subjectId": "social-science", "number": 10, "part": 1, "section": "geography",
+      "title": { "en": "Globe and Maps", "kn": "ಗೋಳ ಮತ್ತು ನಕ್ಷೆಗಳು", "hi": "ग्लोब और मानचित्र" },
+      "summary": {
+        "en": "The meaning and uses of the globe, and the types and uses of maps.",
+        "kn": "ಗೋಳದ ಅರ್ಥ ಮತ್ತು ಉಪಯೋಗಗಳು, ಹಾಗೂ ನಕ್ಷೆಗಳ ವಿಧಗಳು ಮತ್ತು ಉಪಯೋಗಗಳು.",
+        "hi": "ग्लोब का अर्थ और उपयोग, तथा मानचित्रों के प्रकार और उपयोग।"
+      }
+    },
+    {
+      "id": "sst-ch11", "subjectId": "social-science", "number": 11, "part": 1, "section": "geography",
+      "title": { "en": "Major Landforms", "kn": "ಪ್ರಮುಖ ಭೂರೂಪಗಳು", "hi": "प्रमुख स्थलरूप" },
+      "summary": {
+        "en": "Mountains, plateaus, plains, deserts and islands: how they form, why they matter, and the world's natural regions.",
+        "kn": "ಪರ್ವತಗಳು, ಪ್ರಸ್ಥಭೂಮಿಗಳು, ಮೈದಾನಗಳು, ಮರುಭೂಮಿಗಳು ಮತ್ತು ದ್ವೀಪಗಳು: ರಚನೆ, ಮಹತ್ವ ಮತ್ತು ಪ್ರಪಂಚದ ನೈಸರ್ಗಿಕ ಪ್ರದೇಶಗಳು.",
+        "hi": "पर्वत, पठार, मैदान, मरुस्थल और द्वीप: इनका निर्माण, महत्व और विश्व के प्राकृतिक प्रदेश।"
+      }
+    },
+    {
+      "id": "sst-ch12", "subjectId": "social-science", "number": 12, "part": 2, "section": "history",
+      "title": { "en": "Ancient Dynasties of North India", "kn": "ಉತ್ತರ ಭಾರತದ ಪ್ರಾಚೀನ ರಾಜಮನೆತನಗಳು", "hi": "उत्तर भारत के प्राचीन राजवंश" },
+      "summary": {
+        "en": "The Mauryan empire under Chandragupta Maurya and Ashoka, and the dynasties that followed.",
+        "kn": "ಚಂದ್ರಗುಪ್ತ ಮೌರ್ಯ ಮತ್ತು ಅಶೋಕನ ಕಾಲದ ಮೌರ್ಯ ಸಾಮ್ರಾಜ್ಯ, ಹಾಗೂ ನಂತರ ಬಂದ ರಾಜಮನೆತನಗಳು.",
+        "hi": "चंद्रगुप्त मौर्य और अशोक के समय का मौर्य साम्राज्य, और उसके बाद के राजवंश।"
+      }
+    },
+    {
+      "id": "sst-ch13", "subjectId": "social-science", "number": 13, "part": 2, "section": "history",
+      "title": { "en": "Sultans of Delhi", "kn": "ದೆಹಲಿಯ ಸುಲ್ತಾನರು", "hi": "दिल्ली के सुल्तान" },
+      "summary": {
+        "en": "The Delhi Sultanate (1206–1526 CE): its rulers, administration, society, economy and contributions.",
+        "kn": "ದೆಹಲಿ ಸುಲ್ತಾನರ ಆಳ್ವಿಕೆ (ಕ್ರಿ.ಶ. 1206–1526): ಆಡಳಿತಗಾರರು, ಆಡಳಿತ, ಸಮಾಜ, ಆರ್ಥಿಕತೆ ಮತ್ತು ಕೊಡುಗೆಗಳು.",
+        "hi": "दिल्ली सल्तनत (1206–1526 ई.): शासक, प्रशासन, समाज, अर्थव्यवस्था और योगदान।"
+      }
+    },
+    {
+      "id": "sst-ch14", "subjectId": "social-science", "number": 14, "part": 2, "section": "history",
+      "title": { "en": "Vijayanagara Empire and Bahamani Kingdom", "kn": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ ಮತ್ತು ಬಹಮನಿ ರಾಜ್ಯ", "hi": "विजयनगर साम्राज्य और बहमनी राज्य" },
+      "summary": {
+        "en": "The rise of the Vijayanagara Empire and the Bahamani Kingdom in the Deccan, and their culture and administration.",
+        "kn": "ದಖ್ಖನ್‌ನಲ್ಲಿ ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ ಮತ್ತು ಬಹಮನಿ ರಾಜ್ಯದ ಉದಯ, ಹಾಗೂ ಅವುಗಳ ಸಂಸ್ಕೃತಿ ಮತ್ತು ಆಡಳಿತ.",
+        "hi": "दक्कन में विजयनगर साम्राज्य और बहमनी राज्य का उदय, और उनकी संस्कृति व प्रशासन।"
+      }
+    },
+    {
+      "id": "sst-ch15", "subjectId": "social-science", "number": 15, "part": 2, "section": "history",
+      "title": { "en": "The Mughals and the Marathas", "kn": "ಮೊಘಲರು ಮತ್ತು ಮರಾಠರು", "hi": "मुगल और मराठा" },
+      "summary": {
+        "en": "Babur's founding of the Mughal Empire in 1526 CE, the reign of Akbar, and the rise of the Marathas.",
+        "kn": "ಕ್ರಿ.ಶ. 1526ರಲ್ಲಿ ಬಾಬರ್ ಸ್ಥಾಪಿಸಿದ ಮೊಘಲ್ ಸಾಮ್ರಾಜ್ಯ, ಅಕ್ಬರನ ಆಳ್ವಿಕೆ ಮತ್ತು ಮರಾಠರ ಉದಯ.",
+        "hi": "1526 ई. में बाबर द्वारा मुगल साम्राज्य की स्थापना, अकबर का शासन और मराठों का उदय।"
+      }
+    },
+    {
+      "id": "sst-ch16", "subjectId": "social-science", "number": 16, "part": 2, "section": "history",
+      "title": { "en": "Indian Ideology and Bhakti Cult", "kn": "ಭಾರತೀಯ ತತ್ವಚಿಂತನೆ ಮತ್ತು ಭಕ್ತಿ ಪಂಥ", "hi": "भारतीय विचारधारा और भक्ति पंथ" },
+      "summary": {
+        "en": "Religious and social reformers from the 8th to the 16th century: their lives, teachings and reforms.",
+        "kn": "8ನೇ ಶತಮಾನದಿಂದ 16ನೇ ಶತಮಾನದವರೆಗಿನ ಧಾರ್ಮಿಕ ಮತ್ತು ಸಾಮಾಜಿಕ ಸುಧಾರಕರು: ಅವರ ಜೀವನ, ಬೋಧನೆಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು.",
+        "hi": "8वीं से 16वीं शताब्दी के धार्मिक और सामाजिक सुधारक: उनका जीवन, उपदेश और सुधार।"
+      }
+    },
+    {
+      "id": "sst-ch17", "subjectId": "social-science", "number": 17, "part": 2, "section": "civics",
+      "title": { "en": "Democracy", "kn": "ಪ್ರಜಾಪ್ರಭುತ್ವ", "hi": "लोकतंत्र" },
+      "summary": {
+        "en": "How rule by kings gave way to democracy, why democracy matters, and how elections work.",
+        "kn": "ರಾಜರ ಆಳ್ವಿಕೆಯಿಂದ ಪ್ರಜಾಪ್ರಭುತ್ವಕ್ಕೆ ಬದಲಾವಣೆ, ಪ್ರಜಾಪ್ರಭುತ್ವದ ಮಹತ್ವ ಮತ್ತು ಚುನಾವಣೆ ಪ್ರಕ್ರಿಯೆ.",
+        "hi": "राजाओं के शासन से लोकतंत्र तक का बदलाव, लोकतंत्र का महत्व और चुनाव प्रक्रिया।"
+      }
+    },
+    {
+      "id": "sst-ch18", "subjectId": "social-science", "number": 18, "part": 2, "section": "civics",
+      "title": { "en": "Directive Principles of State Policy", "kn": "ರಾಜ್ಯ ನೀತಿಯ ನಿರ್ದೇಶಕ ತತ್ವಗಳು", "hi": "राज्य के नीति निर्देशक सिद्धांत" },
+      "summary": {
+        "en": "Articles 36 to 51 of the Constitution: the guiding principles for governments.",
+        "kn": "ಸಂವಿಧಾನದ 36ರಿಂದ 51ನೇ ವಿಧಿಗಳು: ಸರ್ಕಾರಗಳಿಗೆ ಮಾರ್ಗದರ್ಶಕ ತತ್ವಗಳು.",
+        "hi": "संविधान के अनुच्छेद 36 से 51: सरकारों के लिए मार्गदर्शक सिद्धांत।"
+      }
+    },
+    {
+      "id": "sst-ch19", "subjectId": "social-science", "number": 19, "part": 2, "section": "civics",
+      "title": { "en": "Human Rights, Fundamental Rights and Duties", "kn": "ಮಾನವ ಹಕ್ಕುಗಳು, ಮೂಲಭೂತ ಹಕ್ಕುಗಳು ಮತ್ತು ಕರ್ತವ್ಯಗಳು", "hi": "मानव अधिकार, मौलिक अधिकार और कर्तव्य" },
+      "summary": {
+        "en": "Human rights, the Fundamental Rights in our Constitution, and every citizen's Fundamental Duties.",
+        "kn": "ಮಾನವ ಹಕ್ಕುಗಳು, ನಮ್ಮ ಸಂವಿಧಾನದ ಮೂಲಭೂತ ಹಕ್ಕುಗಳು ಮತ್ತು ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕನ ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು.",
+        "hi": "मानव अधिकार, हमारे संविधान के मौलिक अधिकार और हर नागरिक के मौलिक कर्तव्य।"
+      }
+    },
+    {
+      "id": "sst-ch20", "subjectId": "social-science", "number": 20, "part": 2, "section": "civics",
+      "title": { "en": "National Integration", "kn": "ರಾಷ್ಟ್ರೀಯ ಭಾವೈಕ್ಯತೆ", "hi": "राष्ट्रीय एकता" },
+      "summary": {
+        "en": "India's diversity, unity in diversity, and what helps or hinders national integration.",
+        "kn": "ಭಾರತದ ವೈವಿಧ್ಯತೆ, ವೈವಿಧ್ಯತೆಯಲ್ಲಿ ಏಕತೆ, ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಭಾವೈಕ್ಯತೆಗೆ ಸಹಾಯ ಮಾಡುವ ಹಾಗೂ ಅಡ್ಡಿಯಾಗುವ ಅಂಶಗಳು.",
+        "hi": "भारत की विविधता, विविधता में एकता, और राष्ट्रीय एकता को बढ़ाने व बाधित करने वाले कारक।"
+      }
+    },
+    {
+      "id": "sst-ch21", "subjectId": "social-science", "number": 21, "part": 2, "section": "civics",
+      "title": { "en": "National Symbols and National Day Celebration", "kn": "ರಾಷ್ಟ್ರೀಯ ಚಿಹ್ನೆಗಳು ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ದಿನಾಚರಣೆ", "hi": "राष्ट्रीय प्रतीक और राष्ट्रीय दिवस समारोह" },
+      "summary": {
+        "en": "The National Flag and Flag Code, Anthem, Song, Emblem, national animal, bird and flower, and national festivals.",
+        "kn": "ರಾಷ್ಟ್ರಧ್ವಜ ಮತ್ತು ಧ್ವಜ ಸಂಹಿತೆ, ರಾಷ್ಟ್ರಗೀತೆ, ರಾಷ್ಟ್ರೀಯ ಗೀತೆ, ರಾಷ್ಟ್ರ ಲಾಂಛನ, ರಾಷ್ಟ್ರೀಯ ಪ್ರಾಣಿ, ಪಕ್ಷಿ, ಹೂವು ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬಗಳು.",
+        "hi": "राष्ट्रीय ध्वज और ध्वज संहिता, राष्ट्रगान, राष्ट्रगीत, राष्ट्रीय प्रतीक, राष्ट्रीय पशु, पक्षी, फूल और राष्ट्रीय पर्व।"
+      }
+    },
+    {
+      "id": "sst-ch22", "subjectId": "social-science", "number": 22, "part": 2, "section": "geography",
+      "title": { "en": "Continent of Asia", "kn": "ಏಷ್ಯಾ ಖಂಡ", "hi": "एशिया महाद्वीप" },
+      "summary": {
+        "en": "Asia's location and extent, regions, physical features, rivers, climate, vegetation, minerals and population.",
+        "kn": "ಏಷ್ಯಾದ ಸ್ಥಾನ ಮತ್ತು ವಿಸ್ತಾರ, ಪ್ರದೇಶಗಳು, ಪ್ರಾಕೃತಿಕ ಲಕ್ಷಣಗಳು, ನದಿಗಳು, ವಾಯುಗುಣ, ಸಸ್ಯವರ್ಗ, ಖನಿಜಗಳು ಮತ್ತು ಜನಸಂಖ್ಯೆ.",
+        "hi": "एशिया की स्थिति और विस्तार, प्रदेश, भौतिक स्वरूप, नदियाँ, जलवायु, वनस्पति, खनिज और जनसंख्या।"
+      }
+    },
+    {
+      "id": "sst-ch23", "subjectId": "social-science", "number": 23, "part": 2, "section": "geography",
+      "title": { "en": "Continent of Europe", "kn": "ಯುರೋಪ್ ಖಂಡ", "hi": "यूरोप महाद्वीप" },
+      "summary": {
+        "en": "Europe's location, physical and climatic regions, vegetation, farming, dairying, fishing, industries and population.",
+        "kn": "ಯುರೋಪಿನ ಸ್ಥಾನ, ಪ್ರಾಕೃತಿಕ ಮತ್ತು ವಾಯುಗುಣ ವಿಭಾಗಗಳು, ಸಸ್ಯವರ್ಗ, ಕೃಷಿ, ಹೈನುಗಾರಿಕೆ, ಮೀನುಗಾರಿಕೆ, ಕೈಗಾರಿಕೆಗಳು ಮತ್ತು ಜನಸಂಖ್ಯೆ.",
+        "hi": "यूरोप की स्थिति, भौतिक और जलवायु प्रदेश, वनस्पति, खेती, डेयरी, मत्स्य पालन, उद्योग और जनसंख्या।"
+      }
+    },
+    {
+      "id": "sst-ch24", "subjectId": "social-science", "number": 24, "part": 2, "section": "geography",
+      "title": { "en": "Continent of Africa", "kn": "ಆಫ್ರಿಕಾ ಖಂಡ", "hi": "अफ़्रीका महाद्वीप" },
+      "summary": {
+        "en": "Africa's location, physical features, rivers, climate, vegetation and wildlife, farming, minerals and population.",
+        "kn": "ಆಫ್ರಿಕಾದ ಸ್ಥಾನ, ಪ್ರಾಕೃತಿಕ ಲಕ್ಷಣಗಳು, ನದಿಗಳು, ವಾಯುಗುಣ, ಸಸ್ಯವರ್ಗ ಮತ್ತು ವನ್ಯಜೀವಿಗಳು, ಕೃಷಿ, ಖನಿಜಗಳು ಮತ್ತು ಜನಸಂಖ್ಯೆ.",
+        "hi": "अफ़्रीका की स्थिति, भौतिक स्वरूप, नदियाँ, जलवायु, वनस्पति और वन्यजीव, खेती, खनिज और जनसंख्या।"
+      }
+    }
+  ]
+}

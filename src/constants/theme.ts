@@ -59,8 +59,6 @@ export const Colors = {
 export const SubjectColors = {
   maths: { main: '#3B6EA5', soft: '#E4EDF7' },
   science: { main: '#2E8B57', soft: '#E2F3E9' },
-  english: { main: '#8A4F9E', soft: '#F1E7F4' },
-  hindi: { main: '#B85A2A', soft: '#F8E8DF' },
   'social-science': { main: '#9A7424', soft: '#F5EEDD' },
 } as const;
 
@@ -97,8 +95,8 @@ export const Touch = {
 /**
  * Font families. Android cannot pick a weight from one family name for custom fonts,
  * so each weight is loaded as its own family (see src/app/_layout.tsx).
- * Latin text uses Noto Sans; Hindi (Devanagari) text uses Noto Sans Devanagari —
- * the Text component switches automatically.
+ * Latin text uses Noto Sans; Hindi (Devanagari) text uses Noto Sans Devanagari and
+ * Kannada text uses Noto Sans Kannada — the Text component switches automatically.
  */
 export const FontFamily = {
   latin: {
@@ -111,26 +109,34 @@ export const FontFamily = {
     semibold: 'NotoSansDevanagari_600SemiBold',
     bold: 'NotoSansDevanagari_700Bold',
   },
+  kannada: {
+    regular: 'NotoSansKannada_400Regular',
+    semibold: 'NotoSansKannada_600SemiBold',
+    bold: 'NotoSansKannada_700Bold',
+  },
 } as const;
+
+/** Which font family a piece of text needs. */
+export type ScriptName = keyof typeof FontFamily;
 
 export type FontWeightName = keyof typeof FontFamily.latin;
 
 /**
  * Type scale. Body text is 17sp (larger than the usual 16) for readability.
- * Devanagari needs extra line height so matras (ि, ी, ु, ू) are not clipped,
- * so each style has a separate `devanagariLineHeight`.
+ * Devanagari and Kannada need extra line height so vowel signs above and below the
+ * letters (ि, ी, ು, ೂ, ಿ) are not clipped, so each style has a separate `indicLineHeight`.
  */
 export const Typography = {
-  display: { fontSize: 30, lineHeight: 38, devanagariLineHeight: 46, weight: 'bold' },
-  title: { fontSize: 24, lineHeight: 32, devanagariLineHeight: 38, weight: 'bold' },
-  heading: { fontSize: 20, lineHeight: 28, devanagariLineHeight: 34, weight: 'semibold' },
-  body: { fontSize: 17, lineHeight: 26, devanagariLineHeight: 30, weight: 'regular' },
-  bodyStrong: { fontSize: 17, lineHeight: 26, devanagariLineHeight: 30, weight: 'semibold' },
-  label: { fontSize: 16, lineHeight: 22, devanagariLineHeight: 28, weight: 'semibold' },
-  caption: { fontSize: 14, lineHeight: 20, devanagariLineHeight: 24, weight: 'regular' },
+  display: { fontSize: 30, lineHeight: 38, indicLineHeight: 46, weight: 'bold' },
+  title: { fontSize: 24, lineHeight: 32, indicLineHeight: 38, weight: 'bold' },
+  heading: { fontSize: 20, lineHeight: 28, indicLineHeight: 34, weight: 'semibold' },
+  body: { fontSize: 17, lineHeight: 26, indicLineHeight: 30, weight: 'regular' },
+  bodyStrong: { fontSize: 17, lineHeight: 26, indicLineHeight: 30, weight: 'semibold' },
+  label: { fontSize: 16, lineHeight: 22, indicLineHeight: 28, weight: 'semibold' },
+  caption: { fontSize: 14, lineHeight: 20, indicLineHeight: 24, weight: 'regular' },
 } as const satisfies Record<
   string,
-  { fontSize: number; lineHeight: number; devanagariLineHeight: number; weight: FontWeightName }
+  { fontSize: number; lineHeight: number; indicLineHeight: number; weight: FontWeightName }
 >;
 
 export type TypographyVariant = keyof typeof Typography;

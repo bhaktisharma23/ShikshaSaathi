@@ -8,7 +8,7 @@ import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-nat
 
 import { Colors, FontFamily, Radius, Spacing, Touch, Typography } from '@/constants/theme';
 
-import { containsDevanagari, Text } from './text';
+import { detectScript, Text } from './text';
 
 export type TextFieldProps = {
   label: string;
@@ -38,7 +38,6 @@ export function TextField({
   testID,
 }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
-  const devanagari = containsDevanagari(value);
 
   return (
     <View style={styles.field}>
@@ -61,7 +60,7 @@ export function TextField({
         style={[
           styles.input,
           {
-            fontFamily: devanagari ? FontFamily.devanagari.regular : FontFamily.latin.regular,
+            fontFamily: FontFamily[detectScript(value)].regular,
             borderColor: error ? Colors.danger : focused ? Colors.primary : Colors.lineStrong,
             borderWidth: focused || error ? 2 : 1,
           },

@@ -8,6 +8,7 @@
  * Values are typed `unknown` on purpose: nothing may use them until the repository has
  * checked them against the schemas.
  */
+import chapters from './data/chapters.json';
 import subjects from './data/subjects.json';
 import sciMagnetsAssessments from './data/subjects/science/magnets/assessments.json';
 import sciMagnetsMeta from './data/subjects/science/magnets/meta.json';
@@ -22,6 +23,8 @@ export type RawTopic = {
 };
 
 export const rawSubjects: unknown = subjects;
+
+export const rawChapters: unknown = chapters;
 
 export const rawTopics: RawTopic[] = [
   {

@@ -20,9 +20,13 @@ import { z } from 'zod';
 
 const nonEmpty = z.string().trim().min(1);
 
-/** Text in English (required) and Hindi (optional while drafting, see CONTENT_STRUCTURE.md). */
+/**
+ * Text in English (required), Kannada and Hindi (optional while drafting, see CONTENT_STRUCTURE.md).
+ * When a translation is missing the app falls back to English.
+ */
 export const LocalizedText = z.strictObject({
   en: nonEmpty,
+  kn: nonEmpty.optional(),
   hi: nonEmpty.optional(),
 });
 export type LocalizedText = z.infer<typeof LocalizedText>;
@@ -30,7 +34,8 @@ export type LocalizedText = z.infer<typeof LocalizedText>;
 const id = (pattern: RegExp, example: string) =>
   z.string().regex(pattern, { message: `ID must look like "${example}"` });
 
-export const SubjectId = z.enum(['maths', 'science', 'english', 'hindi', 'social-science']);
+/** Karnataka State Board Class 6 core subjects covered by the app. */
+export const SubjectId = z.enum(['maths', 'science', 'social-science']);
 export type SubjectId = z.infer<typeof SubjectId>;
 
 export const Difficulty = z.enum(['easy', 'medium', 'hard']);
@@ -38,20 +43,71 @@ export type Difficulty = z.infer<typeof Difficulty>;
 
 // ---------- subjects.json ----------
 
+export const Textbook = z.strictObject({
+  title: LocalizedText,
+  /** Which official book (and year) the chapter list was checked against. */
+  source: nonEmpty,
+});
+export type Textbook = z.infer<typeof Textbook>;
+
 export const Subject = z.strictObject({
   id: SubjectId,
   order: z.number().int().positive(),
   title: LocalizedText,
-  /** Every topic ID in this subject must start with this, e.g. "sci-". */
+  /** Every topic and chapter ID in this subject must start with this, e.g. "sci-". */
   topicIdPrefix: id(/^[a-z]+-$/, 'sci-'),
+  textbook: Textbook,
 });
 export type Subject = z.infer<typeof Subject>;
 
+export const AcademicYear = z.string().regex(/^\d{4}-\d{2}$/, { message: 'Write the year like "2026-27"' });
+
+export const Board = z.strictObject({
+  name: LocalizedText,
+  academicYear: AcademicYear,
+  publisher: nonEmpty,
+  sourceUrl: z.url(),
+});
+export type Board = z.infer<typeof Board>;
+
 export const SubjectsFile = z.strictObject({
   grade: z.literal(6),
+  board: Board,
   subjects: z.array(Subject).min(1),
 });
 export type SubjectsFile = z.infer<typeof SubjectsFile>;
+
+// ---------- chapters.json ----------
+
+/** Social Science textbooks are split into these three sections. */
+export const ChapterSection = z.enum(['history', 'civics', 'geography']);
+export type ChapterSection = z.infer<typeof ChapterSection>;
+
+/**
+ * One chapter of the official textbook. Every chapter is listed (so teachers see the whole
+ * syllabus), even before its full lesson guide (a "topic") has been written.
+ */
+export const Chapter = z.strictObject({
+  id: id(/^[a-z]+-ch\d{2}$/, 'sci-ch04'),
+  subjectId: SubjectId,
+  number: z.number().int().positive(),
+  /** The Karnataka textbooks come in two parts (Part 1 and Part 2). */
+  part: z.union([z.literal(1), z.literal(2)]),
+  section: ChapterSection.optional(),
+  title: LocalizedText,
+  summary: LocalizedText,
+});
+export type Chapter = z.infer<typeof Chapter>;
+
+export const ChaptersFile = z.strictObject({
+  academicYear: AcademicYear,
+  /** Where the list came from and what is still unchecked. */
+  sourceNote: nonEmpty,
+  /** False until a teacher has checked the Kannada and Hindi titles against the Kannada-medium books. */
+  translationsVerified: z.boolean(),
+  chapters: z.array(Chapter).min(1),
+});
+export type ChaptersFile = z.infer<typeof ChaptersFile>;
 
 // ---------- meta.json ----------
 
@@ -66,7 +122,7 @@ export const LearningObjective = z.strictObject({
 export type LearningObjective = z.infer<typeof LearningObjective>;
 
 export const CurriculumInfo = z.strictObject({
-  framework: z.literal('CBSE'),
+  framework: z.literal('Karnataka State Board'),
   /** Official book/document, with edition year. Must be confirmed before publishing. */
   source: nonEmpty,
   chapterRef: z.string(),
@@ -80,6 +136,8 @@ export type CurriculumInfo = z.infer<typeof CurriculumInfo>;
 export const TopicMeta = z.strictObject({
   id: id(/^[a-z]+-[a-z0-9-]+$/, 'sci-magnets'),
   subjectId: SubjectId,
+  /** The textbook chapter this lesson guide belongs to, e.g. "sci-ch04". */
+  chapterId: nonEmpty,
   grade: z.literal(6),
   order: z.number().int().positive(),
   title: LocalizedText,

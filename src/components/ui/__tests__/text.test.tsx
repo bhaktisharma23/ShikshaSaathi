@@ -2,16 +2,20 @@ import { render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { containsDevanagari, extractText, resolveFontStyle } from '@/components/ui/text';
+import { detectScript, extractText, resolveFontStyle } from '@/components/ui/text';
 import { FontFamily, Typography } from '@/constants/theme';
 
-describe('containsDevanagari()', () => {
-  it('detects Hindi', () => {
-    expect(containsDevanagari('संज्ञा')).toBe(true);
-    expect(containsDevanagari('Class 6 – कक्षा')).toBe(true);
+describe('detectScript()', () => {
+  it('detects Kannada', () => {
+    expect(detectScript('ಕಾಂತಗಳು')).toBe('kannada');
+    expect(detectScript('Class 6 – ತರಗತಿ')).toBe('kannada');
   });
-  it('is false for English and numbers', () => {
-    expect(containsDevanagari('Fractions 1/2')).toBe(false);
+  it('detects Hindi', () => {
+    expect(detectScript('संज्ञा')).toBe('devanagari');
+    expect(detectScript('Class 6 – कक्षा')).toBe('devanagari');
+  });
+  it('is latin for English and numbers', () => {
+    expect(detectScript('Fractions 1/2')).toBe('latin');
   });
 });
 
@@ -23,19 +27,24 @@ describe('extractText()', () => {
 
 describe('resolveFontStyle()', () => {
   it('uses Noto Sans and normal line height for Latin text', () => {
-    expect(resolveFontStyle('body', { devanagari: false })).toEqual({
+    expect(resolveFontStyle('body', { script: 'latin' })).toEqual({
       fontFamily: FontFamily.latin.regular,
       fontSize: Typography.body.fontSize,
       lineHeight: Typography.body.lineHeight,
     });
   });
   it('uses Noto Sans Devanagari with taller line height for Hindi', () => {
-    const style = resolveFontStyle('title', { devanagari: true });
+    const style = resolveFontStyle('title', { script: 'devanagari' });
     expect(style.fontFamily).toBe(FontFamily.devanagari.bold);
-    expect(style.lineHeight).toBe(Typography.title.devanagariLineHeight);
+    expect(style.lineHeight).toBe(Typography.title.indicLineHeight);
+  });
+  it('uses Noto Sans Kannada with taller line height for Kannada', () => {
+    const style = resolveFontStyle('body', { script: 'kannada' });
+    expect(style.fontFamily).toBe(FontFamily.kannada.regular);
+    expect(style.lineHeight).toBe(Typography.body.indicLineHeight);
   });
   it('honours a weight override', () => {
-    expect(resolveFontStyle('body', { devanagari: false, weight: 'bold' }).fontFamily).toBe(FontFamily.latin.bold);
+    expect(resolveFontStyle('body', { script: 'latin', weight: 'bold' }).fontFamily).toBe(FontFamily.latin.bold);
   });
 });
 
@@ -44,5 +53,10 @@ describe('<Text>', () => {
     await render(<Text testID="t">पढ़ाएँ</Text>);
     const style = StyleSheet.flatten(screen.getByTestId('t').props.style);
     expect(style.fontFamily).toBe(FontFamily.devanagari.regular);
+  });
+  it('automatically picks the Kannada font for Kannada children', async () => {
+    await render(<Text testID="t">ಕಲಿಸಿ</Text>);
+    const style = StyleSheet.flatten(screen.getByTestId('t').props.style);
+    expect(style.fontFamily).toBe(FontFamily.kannada.regular);
   });
 });

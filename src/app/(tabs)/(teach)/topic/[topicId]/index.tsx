@@ -4,8 +4,7 @@ import { Alert, StyleSheet, View } from 'react-native';
 
 import { Badge, Button, Card, EmptyState, Icon, IconButton, ListRow, Screen, Section, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
-import { loadContent, useLocalize } from '@/content';
-import { countMissingHindi } from '@/content/validate';
+import { countMissingTranslations, loadContent, useLocalize } from '@/content';
 import { bookmarks, recent, teachingLog, useDatabase, useDbQuery, type Database } from '@/db';
 import type { TeachingLogEntry } from '@/db/repositories/teaching-log';
 import { formatDisplayDate } from '@/domain/dates';
@@ -63,7 +62,7 @@ export default function TopicHubScreen() {
   const { meta, preparation, assessments } = topic;
   const style = subjectStyle(meta.subjectId);
   const isSample = meta.isSample || meta.status !== 'published';
-  const showEnglishOnly = language === 'hi' && countMissingHindi(topic) > 0;
+  const showEnglishOnly = language !== 'en' && countMissingTranslations(topic, language) > 0;
   const comingSoon = <Badge label={t('common.comingSoon')} />;
   const bookmarked = teacherData.data?.bookmarked ?? false;
   const log = teacherData.data?.log ?? [];

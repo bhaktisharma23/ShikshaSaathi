@@ -9,7 +9,7 @@
  */
 import Storage from 'expo-sqlite/kv-store';
 
-import type { Language } from '@/i18n/types';
+import { isLanguage, type Language } from '@/i18n/types';
 
 type SettingsSchema = {
   'ui.language': Language;
@@ -20,7 +20,7 @@ const DEFAULTS: SettingsSchema = {
 };
 
 const VALIDATORS: { [K in keyof SettingsSchema]: (raw: string) => raw is SettingsSchema[K] } = {
-  'ui.language': (raw): raw is Language => raw === 'en' || raw === 'hi',
+  'ui.language': isLanguage,
 };
 
 export type SettingKey = keyof SettingsSchema;

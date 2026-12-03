@@ -12,7 +12,7 @@ import { useT } from '@/i18n';
 /**
  * Teach tab home.
  * - "Continue where you left off": recently opened topics — reachable in 1 tap.
- * - Subjects: tap a subject (1) → tap a topic (2).
+ * - Subjects (Karnataka State Board, Class 6): tap a subject (1) → tap a chapter (2).
  */
 export default function TeachHomeScreen() {
   const t = useT();
@@ -67,15 +67,21 @@ export default function TeachHomeScreen() {
         <Section title={t('teach.saved')}>{savedItems.map((meta) => topicRow(meta, 'saved'))}</Section>
       )}
 
-      <Text variant="caption" weight="semibold" color={Colors.inkMuted} style={styles.heading} accessibilityRole="header">
-        {t('teach.subjects')}
-      </Text>
+      <View style={styles.headingBlock}>
+        <Text variant="caption" weight="semibold" color={Colors.inkMuted} style={styles.heading} accessibilityRole="header">
+          {t('teach.subjects')}
+        </Text>
+        <Text variant="caption" color={Colors.inkMuted} testID="board-line">
+          {t('teach.board', { board: L(store.board.name), year: store.board.academicYear })}
+        </Text>
+      </View>
       <View style={styles.grid}>
         {store.subjects.map((subject) => (
           <View key={subject.id} style={styles.cell}>
             <SubjectCard
               subject={subject}
-              topicCount={store.getTopicsForSubject(subject.id).length}
+              chapterCount={store.getChaptersForSubject(subject.id).length}
+              guideCount={store.getTopicsForSubject(subject.id).length}
               onPress={() => router.push({ pathname: '/subject/[subjectId]', params: { subjectId: subject.id } })}
             />
           </View>
@@ -86,11 +92,13 @@ export default function TeachHomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  headingBlock: {
+    paddingHorizontal: Spacing.xs,
+    marginBottom: -Spacing.sm,
+  },
   heading: {
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    paddingHorizontal: Spacing.xs,
-    marginBottom: -Spacing.sm,
   },
   grid: {
     flexDirection: 'row',

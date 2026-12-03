@@ -42,12 +42,14 @@ export function checkPastDate(value: string, now: Date = new Date()): DateProble
   return value.trim() > todayIsoDate(now) ? 'future' : null;
 }
 
-/** "18 Nov 2026" / "18 नव॰ 2026" — readable date in the UI language. */
-export function formatDisplayDate(isoDate: string, language: 'en' | 'hi'): string {
+const DATE_LOCALES = { en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN' } as const;
+
+/** "18 Nov 2026" / "18 ನವೆಂ 2026" / "18 नव॰ 2026" — readable date in the UI language. */
+export function formatDisplayDate(isoDate: string, language: keyof typeof DATE_LOCALES): string {
   const date = parseIsoDate(isoDate);
   if (!date) return isoDate;
   try {
-    return date.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', {
+    return date.toLocaleDateString(DATE_LOCALES[language], {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

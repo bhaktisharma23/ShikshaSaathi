@@ -8,7 +8,12 @@
  *
  * This is pure TypeScript (no React, no files), so it runs the same in Jest and in the app.
  */
-import type { LocalizedText, Question, Subject, SubjectsFile, TopicContent } from './schema';
+import type { Chapter, LocalizedText, Question, Subject, SubjectsFile, TopicContent } from './schema';
+
+/** Languages other than English that content can be translated into. */
+export type TranslationLanguage = 'kn' | 'hi';
+
+const TRANSLATION_NAMES: Record<TranslationLanguage, string> = { kn: 'Kannada', hi: 'Hindi' };
 
 export type IssueSeverity = 'error' | 'warning';
 
@@ -20,7 +25,11 @@ export type ContentIssue = {
   message: string;
 };
 
-export function validateContent(subjectsFile: SubjectsFile, topics: TopicContent[]): ContentIssue[] {
+export function validateContent(
+  subjectsFile: SubjectsFile,
+  topics: TopicContent[],
+  chapters: Chapter[],
+): ContentIssue[] {
   const issues: ContentIssue[] = [];
   const subjectsById = new Map<string, Subject>();
 
@@ -31,18 +40,61 @@ export function validateContent(subjectsFile: SubjectsFile, topics: TopicContent
     subjectsById.set(subject.id, subject);
   });
 
+  issues.push(...validateChapters(chapters, subjectsById));
+  const chaptersById = new Map(chapters.map((c) => [c.id, c]));
+
   const seenTopicIds = new Set<string>();
   for (const topic of topics) {
     if (seenTopicIds.has(topic.meta.id)) {
       issues.push({ severity: 'error', topicId: topic.meta.id, path: 'meta.id', message: 'Duplicate topic ID' });
     }
     seenTopicIds.add(topic.meta.id);
-    issues.push(...validateTopic(topic, subjectsById.get(topic.meta.subjectId)));
+    issues.push(...validateTopic(topic, subjectsById.get(topic.meta.subjectId), chaptersById.get(topic.meta.chapterId)));
   }
   return issues;
 }
 
-export function validateTopic(topic: TopicContent, subject: Subject | undefined): ContentIssue[] {
+/** Chapter list rules: known subject, matching ID prefix, numbers 1, 2, 3… with no gaps. */
+export function validateChapters(chapters: Chapter[], subjectsById: Map<string, Subject>): ContentIssue[] {
+  const issues: ContentIssue[] = [];
+  const add = (path: string, message: string) => issues.push({ severity: 'error', path, message });
+  const seen = new Set<string>();
+  const numbersBySubject = new Map<string, number[]>();
+
+  chapters.forEach((chapter, i) => {
+    const path = `chapters[${i}]`;
+    if (seen.has(chapter.id)) add(`${path}.id`, `Duplicate chapter "${chapter.id}"`);
+    seen.add(chapter.id);
+
+    const subject = subjectsById.get(chapter.subjectId);
+    if (!subject) {
+      add(`${path}.subjectId`, `Unknown subject "${chapter.subjectId}"`);
+    } else if (chapter.id !== `${subject.topicIdPrefix}ch${String(chapter.number).padStart(2, '0')}`) {
+      add(`${path}.id`, `Chapter ${chapter.number} of ${subject.id} must have ID "${subject.topicIdPrefix}ch${String(chapter.number).padStart(2, '0')}"`);
+    }
+    if (chapter.subjectId === 'social-science' && !chapter.section) {
+      add(`${path}.section`, 'Social Science chapters need a section (history, civics or geography)');
+    }
+    numbersBySubject.set(chapter.subjectId, [...(numbersBySubject.get(chapter.subjectId) ?? []), chapter.number]);
+  });
+
+  numbersBySubject.forEach((numbers, subjectId) => {
+    const sorted = [...numbers].sort((a, b) => a - b);
+    sorted.forEach((n, i) => {
+      if (n !== i + 1) add('chapters', `${subjectId}: expected chapter ${i + 1}, found ${n}`);
+    });
+  });
+  subjectsById.forEach((subject) => {
+    if (!numbersBySubject.has(subject.id)) add('chapters', `Subject "${subject.id}" has no chapters`);
+  });
+  return issues;
+}
+
+export function validateTopic(
+  topic: TopicContent,
+  subject: Subject | undefined,
+  chapter: Chapter | undefined,
+): ContentIssue[] {
   const issues: ContentIssue[] = [];
   const { meta, preparation, misconceptions = [], assessments } = topic;
   const topicId = meta.id;
@@ -58,6 +110,12 @@ export function validateTopic(topic: TopicContent, subject: Subject | undefined)
     add('error', 'meta.subjectId', `Unknown subject "${meta.subjectId}"`);
   } else if (!topicId.startsWith(subject.topicIdPrefix)) {
     add('error', 'meta.id', `Topic ID must start with "${subject.topicIdPrefix}"`);
+  }
+
+  if (!chapter) {
+    add('error', 'meta.chapterId', `Unknown chapter "${meta.chapterId}"`);
+  } else if (chapter.subjectId !== meta.subjectId) {
+    add('error', 'meta.chapterId', `Chapter "${chapter.id}" belongs to ${chapter.subjectId}, not ${meta.subjectId}`);
   }
 
   const allIds = new Set<string>();
@@ -174,10 +232,12 @@ export function validateTopic(topic: TopicContent, subject: Subject | undefined)
     });
   }
 
-  // --- Hindi translations ---
-  const missingHindi = countMissingHindi(topic);
-  if (missingHindi > 0) {
-    add(strict, 'topic', `${missingHindi} text field(s) have no Hindi translation yet`);
+  // --- Kannada and Hindi translations ---
+  for (const language of ['kn', 'hi'] as const) {
+    const missing = countMissingTranslations(topic, language);
+    if (missing > 0) {
+      add(strict, 'topic', `${missing} text field(s) have no ${TRANSLATION_NAMES[language]} translation yet`);
+    }
   }
 
   return issues;
@@ -214,12 +274,14 @@ function validateChoiceQuestion(
   }
 }
 
-/** Counts every LocalizedText ({ en, hi? }) in the topic that has no Hindi. */
-export function countMissingHindi(value: unknown): number {
-  if (Array.isArray(value)) return value.reduce((sum: number, item) => sum + countMissingHindi(item), 0);
+/** Counts every LocalizedText ({ en, kn?, hi? }) inside `value` that has no text in `language`. */
+export function countMissingTranslations(value: unknown, language: TranslationLanguage): number {
+  if (Array.isArray(value)) {
+    return value.reduce((sum: number, item) => sum + countMissingTranslations(item, language), 0);
+  }
   if (value && typeof value === 'object') {
-    if (isLocalizedText(value)) return value.hi ? 0 : 1;
-    return Object.values(value).reduce((sum: number, item) => sum + countMissingHindi(item), 0);
+    if (isLocalizedText(value)) return value[language] ? 0 : 1;
+    return Object.values(value).reduce((sum: number, item) => sum + countMissingTranslations(item, language), 0);
   }
   return 0;
 }

@@ -10,5 +10,5 @@ export { Section, type SectionProps } from './section';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './segmented';
 export { EmptyState, ErrorState, LoadingState, type EmptyStateProps, type ErrorStateProps } from './states';
 export { clamp, Stepper, type StepperProps } from './stepper';
-export { containsDevanagari, Text, type TextProps } from './text';
+export { detectScript, Text, type TextProps } from './text';
 export { TextField, type TextFieldProps } from './text-field';

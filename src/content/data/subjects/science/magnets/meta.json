@@ -1,28 +1,31 @@
 {
   "id": "sci-magnets",
   "subjectId": "science",
+  "chapterId": "sci-ch04",
   "grade": 6,
   "order": 1,
-  "title": { "en": "Exploring Magnets", "hi": "चुंबकों की खोज" },
+  "title": { "en": "Exploring Magnets", "kn": "ಕಾಂತಗಳ ಅನ್ವೇಷಣೆ", "hi": "चुंबकों की खोज" },
   "summary": {
     "en": "Students test which materials a magnet attracts, find its poles, see how like and unlike poles behave, and make a simple compass from a needle.",
+    "kn": "ಕಾಂತವು ಯಾವ ವಸ್ತುಗಳನ್ನು ಆಕರ್ಷಿಸುತ್ತದೆ ಎಂದು ವಿದ್ಯಾರ್ಥಿಗಳು ಪರೀಕ್ಷಿಸುತ್ತಾರೆ, ಅದರ ಧ್ರುವಗಳನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಾರೆ, ಸಜಾತೀಯ ಮತ್ತು ವಿಜಾತೀಯ ಧ್ರುವಗಳು ಹೇಗೆ ವರ್ತಿಸುತ್ತವೆ ಎಂದು ನೋಡುತ್ತಾರೆ, ಮತ್ತು ಸೂಜಿಯಿಂದ ಸರಳ ದಿಕ್ಸೂಚಿ ತಯಾರಿಸುತ್ತಾರೆ.",
     "hi": "विद्यार्थी जाँचते हैं कि चुंबक किन पदार्थों को आकर्षित करता है, उसके ध्रुव खोजते हैं, समान और असमान ध्रुवों का व्यवहार देखते हैं, और सुई से एक साधारण कंपास बनाते हैं।"
   },
   "contentVersion": "0.1.0",
   "status": "draft",
   "isSample": true,
   "curriculum": {
-    "framework": "CBSE",
-    "source": "NCERT Class 6 Science textbook (current edition) — TO BE VERIFIED",
-    "chapterRef": "",
+    "framework": "Karnataka State Board",
+    "source": "KTBS 2026-27, 6th English Science Part 1 (KTBS edition of NCERT Curiosity)",
+    "chapterRef": "Chapter 4, Part 1",
     "learningOutcomeRefs": [],
-    "notes": "Provisional topic. Confirm chapter title, number and learning outcomes against the current NCERT/CBSE documents before changing status."
+    "notes": "Chapter number and book part checked against the official KTBS 2026-27 PDF on 2026-12-04 (section 4.4 'Attraction and Repulsion between Magnets' confirmed). Learning outcomes and lesson steps still need a teacher to check them against the textbook before publishing."
   },
   "objectives": [
     {
       "id": "sci-magnets-lo1",
       "text": {
         "en": "Sort materials into magnetic and non-magnetic by testing them, and explain that not all metals are attracted by a magnet.",
+    "kn": "ವಸ್ತುಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ ಕಾಂತೀಯ ಮತ್ತು ಅಕಾಂತೀಯ ಎಂದು ವಿಂಗಡಿಸುವುದು, ಮತ್ತು ಎಲ್ಲಾ ಲೋಹಗಳು ಕಾಂತದಿಂದ ಆಕರ್ಷಿಸಲ್ಪಡುವುದಿಲ್ಲ ಎಂದು ವಿವರಿಸುವುದು.",
         "hi": "पदार्थों को जाँचकर चुंबकीय और अचुंबकीय में बाँटना, और समझाना कि सभी धातुएँ चुंबक से आकर्षित नहीं होतीं।"
       },
       "bloomLevel": "apply"
@@ -31,6 +34,7 @@
       "id": "sci-magnets-lo2",
       "text": {
         "en": "Show that a magnet's attraction is strongest near its ends (poles), and that every magnet has two poles.",
+    "kn": "ಕಾಂತದ ಆಕರ್ಷಣೆ ಅದರ ತುದಿಗಳ (ಧ್ರುವಗಳ) ಬಳಿ ಅತ್ಯಂತ ಹೆಚ್ಚು ಎಂದು, ಮತ್ತು ಪ್ರತಿಯೊಂದು ಕಾಂತಕ್ಕೂ ಎರಡು ಧ್ರುವಗಳಿವೆ ಎಂದು ತೋರಿಸುವುದು.",
         "hi": "दिखाना कि चुंबक का आकर्षण उसके सिरों (ध्रुवों) के पास सबसे अधिक होता है, और हर चुंबक के दो ध्रुव होते हैं।"
       },
       "bloomLevel": "understand"
@@ -39,6 +43,7 @@
       "id": "sci-magnets-lo3",
       "text": {
         "en": "Predict and explain that like poles repel and unlike poles attract, and use repulsion to tell a magnet from a plain piece of iron.",
+    "kn": "ಸಜಾತೀಯ ಧ್ರುವಗಳು ವಿಕರ್ಷಿಸುತ್ತವೆ ಮತ್ತು ವಿಜಾತೀಯ ಧ್ರುವಗಳು ಆಕರ್ಷಿಸುತ್ತವೆ ಎಂದು ಊಹಿಸಿ ವಿವರಿಸುವುದು, ಮತ್ತು ವಿಕರ್ಷಣೆಯಿಂದ ಕಾಂತವನ್ನು ಸಾಮಾನ್ಯ ಕಬ್ಬಿಣದ ತುಂಡಿನಿಂದ ಗುರುತಿಸುವುದು.",
         "hi": "अनुमान लगाकर समझाना कि समान ध्रुव एक-दूसरे को दूर धकेलते हैं और असमान ध्रुव आकर्षित करते हैं, तथा प्रतिकर्षण से चुंबक और साधारण लोहे में अंतर पहचानना।"
       },
       "bloomLevel": "analyse"
@@ -47,6 +52,7 @@
       "id": "sci-magnets-lo4",
       "text": {
         "en": "Describe how a freely hanging magnet always settles in the north–south direction and how a compass uses this to find directions.",
+    "kn": "ಮುಕ್ತವಾಗಿ ತೂಗುಹಾಕಿದ ಕಾಂತವು ಯಾವಾಗಲೂ ಉತ್ತರ–ದಕ್ಷಿಣ ದಿಕ್ಕಿನಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ ಎಂದು, ಮತ್ತು ದಿಕ್ಸೂಚಿ ಇದನ್ನು ಬಳಸಿ ದಿಕ್ಕುಗಳನ್ನು ಹೇಗೆ ತೋರಿಸುತ್ತದೆ ಎಂದು ವಿವರಿಸುವುದು.",
         "hi": "बताना कि स्वतंत्र रूप से लटका चुंबक हमेशा उत्तर–दक्षिण दिशा में रुकता है, और कंपास इसी से दिशा कैसे बताता है।"
       },
       "bloomLevel": "understand"
@@ -55,6 +61,7 @@
       "id": "sci-magnets-lo5",
       "text": {
         "en": "Make a temporary magnet from an iron needle, and state how to store magnets so they do not become weak.",
+    "kn": "ಕಬ್ಬಿಣದ ಸೂಜಿಯಿಂದ ತಾತ್ಕಾಲಿಕ ಕಾಂತವನ್ನು ತಯಾರಿಸುವುದು, ಮತ್ತು ಕಾಂತಗಳು ದುರ್ಬಲವಾಗದಂತೆ ಅವುಗಳನ್ನು ಹೇಗೆ ಇಡಬೇಕು ಎಂದು ತಿಳಿಸುವುದು.",
         "hi": "लोहे की सुई से अस्थायी चुंबक बनाना, और बताना कि चुंबकों को कैसे रखें ताकि वे कमज़ोर न हों।"
       },
       "bloomLevel": "apply"
@@ -63,14 +70,17 @@
   "prerequisites": [
     {
       "en": "Can tell common materials apart: metal, wood, plastic, glass, rubber, paper.",
+    "kn": "ಸಾಮಾನ್ಯ ವಸ್ತುಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲರು: ಲೋಹ, ಮರ, ಪ್ಲಾಸ್ಟಿಕ್, ಗಾಜು, ರಬ್ಬರ್, ಕಾಗದ.",
       "hi": "सामान्य पदार्थों में अंतर कर सकते हैं: धातु, लकड़ी, प्लास्टिक, काँच, रबर, कागज़।"
     },
     {
       "en": "Know the four main directions (north, south, east, west) and that the sun rises in the east.",
+    "kn": "ನಾಲ್ಕು ಪ್ರಮುಖ ದಿಕ್ಕುಗಳನ್ನು (ಉತ್ತರ, ದಕ್ಷಿಣ, ಪೂರ್ವ, ಪಶ್ಚಿಮ) ಮತ್ತು ಸೂರ್ಯ ಪೂರ್ವದಲ್ಲಿ ಉದಯಿಸುತ್ತಾನೆ ಎಂದು ತಿಳಿದಿದ್ದಾರೆ.",
       "hi": "चार मुख्य दिशाएँ (उत्तर, दक्षिण, पूर्व, पश्चिम) जानते हैं और यह कि सूर्य पूर्व में उगता है।"
     },
     {
       "en": "Understand a push and a pull as forces.",
+    "kn": "ತಳ್ಳುವಿಕೆ ಮತ್ತು ಎಳೆಯುವಿಕೆಯನ್ನು ಬಲಗಳೆಂದು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದಾರೆ.",
       "hi": "धक्का और खिंचाव को बल के रूप में समझते हैं।"
     }
   ],

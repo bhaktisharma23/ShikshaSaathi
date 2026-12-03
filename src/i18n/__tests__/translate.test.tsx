@@ -5,6 +5,7 @@ import { Pressable, Text } from 'react-native';
 import { LanguageProvider, translate, useLanguage, useT } from '@/i18n';
 import { en } from '@/i18n/strings/en';
 import { hi } from '@/i18n/strings/hi';
+import { kn } from '@/i18n/strings/kn';
 
 describe('translate()', () => {
   it('returns the English string', () => {
@@ -13,6 +14,10 @@ describe('translate()', () => {
 
   it('returns the Hindi string', () => {
     expect(translate('hi', 'tabs.teach')).toBe('पढ़ाएँ');
+  });
+
+  it('returns the Kannada string', () => {
+    expect(translate('kn', 'tabs.teach')).toBe('ಕಲಿಸಿ');
   });
 
   it('fills {placeholders}', () => {
@@ -25,17 +30,20 @@ describe('translate()', () => {
   });
 });
 
-describe('Hindi dictionary', () => {
+describe.each([
+  ['Hindi', hi],
+  ['Kannada', kn],
+])('%s dictionary', (_name, dictionary) => {
   it('has a non-empty translation for every English key', () => {
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
-      expect(hi[key]?.trim().length).toBeGreaterThan(0);
+      expect(dictionary[key]?.trim().length).toBeGreaterThan(0);
     }
   });
 
   it('keeps the same placeholders as English', () => {
     const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(',');
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
-      expect(placeholders(hi[key])).toBe(placeholders(en[key]));
+      expect(placeholders(dictionary[key])).toBe(placeholders(en[key]));
     }
   });
 });
@@ -46,7 +54,7 @@ function LanguageProbe() {
   return (
     <>
       <Text>{t('tabs.classes')}</Text>
-      <Pressable accessibilityRole="button" onPress={() => setLanguage('hi')}>
+      <Pressable accessibilityRole="button" onPress={() => setLanguage('kn')}>
         <Text>switch</Text>
       </Pressable>
     </>
@@ -64,7 +72,7 @@ describe('LanguageProvider', () => {
 
     await fireEvent.press(screen.getByText('switch'));
 
-    expect(await screen.findByText('कक्षाएँ')).toBeTruthy();
-    expect(Storage.getItemSync('ui.language')).toBe('hi');
+    expect(await screen.findByText('ತರಗತಿಗಳು')).toBeTruthy();
+    expect(Storage.getItemSync('ui.language')).toBe('kn');
   });
 });

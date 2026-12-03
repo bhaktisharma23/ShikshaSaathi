@@ -9,14 +9,32 @@
  */
 import type { z } from 'zod';
 
-import { rawSubjects, rawTopics, type RawTopic } from './registry';
-import { SubjectsFile, TopicContent, type Subject, type SubjectId, type TopicMeta } from './schema';
+import { rawChapters, rawSubjects, rawTopics, type RawTopic } from './registry';
+import {
+  ChaptersFile,
+  SubjectsFile,
+  TopicContent,
+  type Board,
+  type Chapter,
+  type Subject,
+  type SubjectId,
+  type TopicMeta,
+} from './schema';
 import { formatIssues, validateContent } from './validate';
 
 export type ContentStore = {
+  board: Board;
   subjects: Subject[];
+  chapters: Chapter[];
   topics: TopicContent[];
+  /** False until a teacher has checked the Kannada/Hindi chapter titles. */
+  chapterTranslationsVerified: boolean;
   getSubject(id: string): Subject | undefined;
+  /** Chapters in textbook order. */
+  getChaptersForSubject(subjectId: SubjectId): Chapter[];
+  getChapter(id: string): Chapter | undefined;
+  /** Lesson guides written for one chapter, in order. */
+  getTopicsForChapter(chapterId: string): TopicMeta[];
   getTopicsForSubject(subjectId: SubjectId): TopicMeta[];
   getTopic(id: string): TopicContent | undefined;
 };
@@ -34,10 +52,18 @@ function describeZodError(file: string, error: z.ZodError): string {
     .join('\n');
 }
 
-export function buildContentStore(subjectsInput: unknown, topicInputs: RawTopic[]): ContentStore {
+export function buildContentStore(
+  subjectsInput: unknown,
+  chaptersInput: unknown,
+  topicInputs: RawTopic[],
+): ContentStore {
   const subjectsResult = SubjectsFile.safeParse(subjectsInput);
   if (!subjectsResult.success) {
     throw new ContentError(describeZodError('subjects.json', subjectsResult.error));
+  }
+  const chaptersResult = ChaptersFile.safeParse(chaptersInput);
+  if (!chaptersResult.success) {
+    throw new ContentError(describeZodError('chapters.json', chaptersResult.error));
   }
 
   const topics = topicInputs.map((input, index) => {
@@ -60,19 +86,43 @@ export function buildContentStore(subjectsInput: unknown, topicInputs: RawTopic[
   }
   topicsBySubject.forEach((list) => list.sort((a, b) => a.order - b.order));
 
+  const chapters = [...chaptersResult.data.chapters].sort((a, b) => a.number - b.number);
+  const chaptersById = new Map(chapters.map((c) => [c.id, c]));
+  const chaptersBySubject = groupBy(chapters, (c) => c.subjectId);
+  const topicsByChapter = groupBy(
+    topics.map((t) => t.meta).sort((a, b) => a.order - b.order),
+    (meta) => meta.chapterId,
+  );
+
   if (__DEV__) {
     // Cross-reference problems are caught by the test suite; in development we also log them.
-    const errors = validateContent(subjectsResult.data, topics).filter((i) => i.severity === 'error');
+    const errors = validateContent(subjectsResult.data, topics, chaptersResult.data.chapters).filter((i) => i.severity === 'error');
     if (errors.length > 0) console.warn(`[content] ${errors.length} validation error(s):\n${formatIssues(errors)}`);
   }
 
   return {
+    board: subjectsResult.data.board,
     subjects,
+    chapters,
     topics,
+    chapterTranslationsVerified: chaptersResult.data.translationsVerified,
     getSubject: (id) => subjectsById.get(id as SubjectId),
+    getChaptersForSubject: (subjectId) => chaptersBySubject.get(subjectId) ?? [],
+    getChapter: (id) => chaptersById.get(id),
+    getTopicsForChapter: (chapterId) => topicsByChapter.get(chapterId) ?? [],
     getTopicsForSubject: (subjectId) => topicsBySubject.get(subjectId) ?? [],
     getTopic: (id) => topicsById.get(id),
   };
+}
+
+function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
+  const map = new Map<K, T[]>();
+  for (const item of items) {
+    const list = map.get(key(item)) ?? [];
+    list.push(item);
+    map.set(key(item), list);
+  }
+  return map;
 }
 
 let cached: ContentLoadResult | undefined;
@@ -81,7 +131,7 @@ let cached: ContentLoadResult | undefined;
 export function loadContent(): ContentLoadResult {
   if (!cached) {
     try {
-      cached = { ok: true, store: buildContentStore(rawSubjects, rawTopics) };
+      cached = { ok: true, store: buildContentStore(rawSubjects, rawChapters, rawTopics) };
     } catch (error) {
       cached = { ok: false, error: error instanceof Error ? error : new ContentError(String(error)) };
     }

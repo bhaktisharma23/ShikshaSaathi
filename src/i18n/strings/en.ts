@@ -1,6 +1,6 @@
 /**
  * English UI strings. This file defines the list of keys;
- * hi.ts must provide a translation for every key (TypeScript enforces it).
+ * kn.ts and hi.ts must provide a translation for every key (TypeScript enforces it).
  *
  * Use {name} placeholders for values, e.g. 'Version {version}'.
  * These are interface strings only — lesson content lives in src/content.
@@ -16,13 +16,19 @@ export const en = {
   'teach.greeting': 'Namaste',
   'teach.subtitle': 'What will you teach today?',
   'teach.subjects': 'Class 6 subjects',
+  'teach.board': '{board} · Class 6 · {year}',
 
-  'subject.topicCount.one': '1 topic',
-  'subject.topicCount.other': '{count} topics',
-  'subject.inPreparation': 'In preparation',
-  'subject.empty.title': 'Topics are being prepared',
-  'subject.empty.message':
-    'Topics for this subject will appear here after their content is written and checked against the curriculum.',
+  'subject.chapterCount': '{count} chapters',
+  'subject.guideCount.none': 'Lesson guides coming soon',
+  'subject.guideCount.one': '1 lesson guide ready',
+  'subject.guideCount.other': '{count} lesson guides ready',
+  'subject.textbook': 'Textbook: {title}',
+  'subject.part': 'Part {n}',
+  'subject.section.history': 'History',
+  'subject.section.civics': 'Civics',
+  'subject.section.geography': 'Geography',
+  'subject.empty.title': 'Chapters are being prepared',
+  'subject.empty.message': 'The chapters of this subject will appear here.',
   'subject.notFound.title': 'Subject not found',
   'subject.notFound.message': 'This subject is not available in the app.',
 
@@ -31,8 +37,8 @@ export const en = {
   'topic.verified': 'Verified',
   'topic.sampleNotice.title': 'Sample content — not yet verified',
   'topic.sampleNotice.message':
-    'This topic has not yet been checked against the current CBSE/NCERT curriculum. Use it as a draft and check facts before teaching.',
-  'topic.englishOnly': 'Lesson content for this topic is in English only for now.',
+    'This lesson guide has not yet been fully checked against the Karnataka State Board textbook. Use it as a draft and check facts before teaching.',
+  'topic.englishOnly': 'Some lesson content for this topic is in English only for now.',
   'topic.objectives': 'Learning objectives',
   'topic.prerequisites': 'Students should already know',
   'topic.tools': 'Teaching tools',
@@ -45,6 +51,20 @@ export const en = {
   'topic.tool.notAuthored': 'Not written yet for this topic',
   'topic.notFound.title': 'Topic not found',
   'topic.notFound.message': 'This topic may have been removed or renamed.',
+
+  'chapter.number': 'Chapter {n}',
+  'chapter.guideReady': 'Guide ready',
+  'chapter.inBook': 'In the textbook',
+  'chapter.bookPart': '{book} · Part {part}',
+  'chapter.summary': 'What this chapter covers',
+  'chapter.guides': 'Lesson guides',
+  'chapter.pending.title': 'Lesson guide coming soon',
+  'chapter.pending.message':
+    'The step-by-step preparation guide for this chapter is still being written. Use the summary above and the textbook to plan meanwhile.',
+  'chapter.translationNotice':
+    'Kannada and Hindi chapter names and summaries were written for this app and are still being checked against the Kannada-medium textbook.',
+  'chapter.notFound.title': 'Chapter not found',
+  'chapter.notFound.message': 'This chapter is not in the current syllabus.',
 
   'prepare.title': 'Lesson preparation',
   'prepare.expandAll': 'Open all sections',
@@ -181,11 +201,11 @@ export const en = {
   'more.language': 'App language',
   'more.languageHint': 'Changes the language of buttons, menus and messages.',
   'more.about': 'About ShikshaSaathi',
-  'more.aboutText': 'A teaching companion for Class 6 teachers. Works without internet.',
+  'more.aboutText': 'A teaching companion for Karnataka State Board Class 6 teachers. Works without internet.',
   'more.version': 'Version {version}',
   'more.contentNotice.title': 'About the lesson content',
   'more.contentNotice.message':
-    'Every topic is checked against the current CBSE/NCERT Class 6 curriculum before it is published. Topics not yet checked are clearly marked “Sample”.',
+    'Chapters follow the Karnataka State Board Class 6 textbooks for 2026-27 (Karnataka Textbook Society). Every lesson guide is checked against the textbook before it is published; guides not yet checked are clearly marked “Sample”.',
   'more.uiKit': 'Design system preview',
   'more.uiKitHint': 'Visible only in development builds.',
   'more.dbSelfTest': 'Database self-test',
@@ -207,6 +227,7 @@ export const en = {
   'common.goBack': 'Go back',
 
   'language.en': 'English',
+  'language.kn': 'ಕನ್ನಡ',
   'language.hi': 'हिन्दी',
 } as const;
 

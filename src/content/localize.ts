@@ -5,11 +5,11 @@ import { useLanguage, type Language } from '@/i18n';
 import type { LocalizedText } from './schema';
 
 /**
- * Picks the text for the current language. Hindi content is optional while drafting,
- * so when Hindi is missing we fall back to English rather than showing nothing.
+ * Picks the text for the current language. Kannada and Hindi content is optional while
+ * drafting, so when a translation is missing we fall back to English rather than showing nothing.
  */
 export function localize(text: LocalizedText, language: Language): string {
-  return language === 'hi' && text.hi ? text.hi : text.en;
+  return language === 'en' ? text.en : (text[language] ?? text.en);
 }
 
 /** `const L = useLocalize(); L(topic.title)` */

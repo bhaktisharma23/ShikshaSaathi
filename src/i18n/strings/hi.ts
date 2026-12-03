@@ -16,13 +16,19 @@ export const hi: Record<StringKey, string> = {
   'teach.greeting': 'नमस्ते',
   'teach.subtitle': 'आज आप क्या पढ़ाएँगे?',
   'teach.subjects': 'कक्षा 6 के विषय',
+  'teach.board': '{board} · कक्षा 6 · {year}',
 
-  'subject.topicCount.one': '1 पाठ',
-  'subject.topicCount.other': '{count} पाठ',
-  'subject.inPreparation': 'तैयार हो रहा है',
-  'subject.empty.title': 'पाठ तैयार किए जा रहे हैं',
-  'subject.empty.message':
-    'इस विषय के पाठ यहाँ तब दिखेंगे जब उनकी सामग्री लिखकर पाठ्यक्रम से जाँच ली जाएगी।',
+  'subject.chapterCount': '{count} अध्याय',
+  'subject.guideCount.none': 'पाठ-मार्गदर्शिकाएँ जल्द आएँगी',
+  'subject.guideCount.one': '1 पाठ-मार्गदर्शिका तैयार',
+  'subject.guideCount.other': '{count} पाठ-मार्गदर्शिकाएँ तैयार',
+  'subject.textbook': 'पाठ्यपुस्तक: {title}',
+  'subject.part': 'भाग {n}',
+  'subject.section.history': 'इतिहास',
+  'subject.section.civics': 'नागरिक शास्त्र',
+  'subject.section.geography': 'भूगोल',
+  'subject.empty.title': 'अध्याय तैयार किए जा रहे हैं',
+  'subject.empty.message': 'इस विषय के अध्याय यहाँ दिखेंगे।',
   'subject.notFound.title': 'विषय नहीं मिला',
   'subject.notFound.message': 'यह विषय ऐप में उपलब्ध नहीं है।',
 
@@ -31,8 +37,8 @@ export const hi: Record<StringKey, string> = {
   'topic.verified': 'जाँचा गया',
   'topic.sampleNotice.title': 'नमूना सामग्री — अभी जाँची नहीं गई',
   'topic.sampleNotice.message':
-    'इस पाठ की अभी वर्तमान CBSE/NCERT पाठ्यक्रम से जाँच नहीं हुई है। इसे मसौदे के रूप में उपयोग करें और पढ़ाने से पहले तथ्य जाँच लें।',
-  'topic.englishOnly': 'अभी इस पाठ की सामग्री केवल अंग्रेज़ी में है।',
+    'इस पाठ-मार्गदर्शिका की अभी कर्नाटक राज्य बोर्ड की पाठ्यपुस्तक से पूरी जाँच नहीं हुई है। इसे मसौदे के रूप में उपयोग करें और पढ़ाने से पहले तथ्य जाँच लें।',
+  'topic.englishOnly': 'अभी इस पाठ की कुछ सामग्री केवल अंग्रेज़ी में है।',
   'topic.objectives': 'सीखने के उद्देश्य',
   'topic.prerequisites': 'विद्यार्थियों को पहले से पता होना चाहिए',
   'topic.tools': 'शिक्षण साधन',
@@ -45,6 +51,20 @@ export const hi: Record<StringKey, string> = {
   'topic.tool.notAuthored': 'इस पाठ के लिए अभी तैयार नहीं',
   'topic.notFound.title': 'पाठ नहीं मिला',
   'topic.notFound.message': 'हो सकता है यह पाठ हटा दिया गया हो या उसका नाम बदला गया हो।',
+
+  'chapter.number': 'अध्याय {n}',
+  'chapter.guideReady': 'मार्गदर्शिका तैयार',
+  'chapter.inBook': 'पाठ्यपुस्तक में',
+  'chapter.bookPart': '{book} · भाग {part}',
+  'chapter.summary': 'इस अध्याय में क्या है',
+  'chapter.guides': 'पाठ-मार्गदर्शिकाएँ',
+  'chapter.pending.title': 'पाठ-मार्गदर्शिका जल्द आएगी',
+  'chapter.pending.message':
+    'इस अध्याय की चरण-दर-चरण तैयारी मार्गदर्शिका अभी लिखी जा रही है। तब तक ऊपर दिए सारांश और पाठ्यपुस्तक से योजना बनाएँ।',
+  'chapter.translationNotice':
+    'अध्यायों के कन्नड़ और हिन्दी नाम व सारांश इस ऐप के लिए लिखे गए हैं और अभी कन्नड़ माध्यम की पाठ्यपुस्तक से जाँचे जा रहे हैं।',
+  'chapter.notFound.title': 'अध्याय नहीं मिला',
+  'chapter.notFound.message': 'यह अध्याय वर्तमान पाठ्यक्रम में नहीं है।',
 
   'prepare.title': 'पाठ की तैयारी',
   'prepare.expandAll': 'सभी भाग खोलें',
@@ -181,11 +201,11 @@ export const hi: Record<StringKey, string> = {
   'more.language': 'ऐप की भाषा',
   'more.languageHint': 'बटन, मेनू और संदेशों की भाषा बदलता है।',
   'more.about': 'शिक्षासाथी के बारे में',
-  'more.aboutText': 'कक्षा 6 के शिक्षकों के लिए एक शिक्षण साथी। बिना इंटरनेट के काम करता है।',
+  'more.aboutText': 'कर्नाटक राज्य बोर्ड की कक्षा 6 के शिक्षकों के लिए एक शिक्षण साथी। बिना इंटरनेट के काम करता है।',
   'more.version': 'संस्करण {version}',
   'more.contentNotice.title': 'पाठ सामग्री के बारे में',
   'more.contentNotice.message':
-    'हर विषय प्रकाशित होने से पहले वर्तमान CBSE/NCERT कक्षा 6 पाठ्यक्रम से जाँचा जाता है। जिन विषयों की जाँच अभी नहीं हुई है, उन पर साफ़ तौर पर “नमूना” लिखा होता है।',
+    'अध्याय 2026-27 की कर्नाटक राज्य बोर्ड कक्षा 6 पाठ्यपुस्तकों (कर्नाटक पाठ्यपुस्तक संघ) के अनुसार हैं। हर पाठ-मार्गदर्शिका प्रकाशित होने से पहले पाठ्यपुस्तक से जाँची जाती है; जिनकी जाँच अभी नहीं हुई है, उन पर साफ़ तौर पर “नमूना” लिखा होता है।',
   'more.uiKit': 'डिज़ाइन सिस्टम पूर्वावलोकन',
   'more.uiKitHint': 'केवल डेवलपमेंट बिल्ड में दिखता है।',
   'more.dbSelfTest': 'डेटाबेस स्व-जाँच',
@@ -207,5 +227,6 @@ export const hi: Record<StringKey, string> = {
   'common.goBack': 'वापस जाएँ',
 
   'language.en': 'English',
+  'language.kn': 'ಕನ್ನಡ',
   'language.hi': 'हिन्दी',
 };

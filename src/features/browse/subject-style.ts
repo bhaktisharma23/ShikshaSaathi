@@ -6,8 +6,6 @@ import { SubjectColors } from '@/constants/theme';
 export const SUBJECT_ICONS: Record<SubjectId, IconName> = {
   maths: 'calculate',
   science: 'science',
-  english: 'abc',
-  hindi: 'translate',
   'social-science': 'public',
 };
 

@@ -1,6 +1,6 @@
 # ShikshaSaathi — Development Plan
 
-> Status: **APPROVED 2026-11-20** (all recommendations D1–D11 accepted). Phases 1–4 complete — awaiting review before Phase 5.
+> Status: **APPROVED 2026-11-20** (all recommendations D1–D11 accepted). Phases 1–4 complete. **2026-12-04: switched to Karnataka State Board (D12–D15)** — awaiting review before the animation work (Phase 5).
 
 Each phase ends with: `npx tsc --noEmit` ✅ · `npx expo lint` ✅ · unit tests ✅ · the phase's manual checklist on a real Android phone ✅ · a short explanation of what was built and why.
 
@@ -20,7 +20,11 @@ Each phase ends with: `npx tsc --noEmit` ✅ · `npx expo lint` ✅ · unit test
 | D8 | Lottie | Defer; use our SVG + Reanimated scene engine |
 | D9 | Reference topic | Build `sci-magnets` fully first |
 | D10 | Fonts | Bundle Noto Sans + Noto Sans Devanagari |
-| D11 | Provisional topic list | Approve as *planning placeholders*, pending verification |
+| D11 | Provisional topic list | Approve as *planning placeholders*, pending verification — **replaced by D12** |
+| D12 | Board (2026-12-04) | **Karnataka State Board only**, Class 6, KTBS 2026-27 textbooks. Replaces CBSE. |
+| D13 | Languages (2026-12-04) | English + **Kannada** + Hindi (Kannada added; Hindi kept as Karnataka's third language) |
+| D14 | Subjects (2026-12-04) | Maths, Science, Social Science only. Every textbook chapter is listed; full lesson guides are written gradually, subject by subject. |
+| D15 | Animations (2026-12-04) | In-app animated explainers (offline, original) for the important topics of each subject, built in Phase 5 — not video links. |
 
 ---
 
@@ -73,13 +77,22 @@ Each phase ends with: `npx tsc --noEmit` ✅ · `npx expo lint` ✅ · unit test
 - **Notes:** objectives/prerequisites stay on the Topic Hub (not repeated in Prepare). Added a Safety section. Closed sections don't render their content (keeps long plans fast on low-end phones). "Mark as taught" has class choice, Today/Yesterday/typed date (future dates refused), First teaching/Revision (auto-suggested when the class was already taught). Saved topics appear on Home. Teach stack now anchored on Home (`unstable_settings.anchor`) so screens opened directly still have a sensible back button.
 - **Outcome:** tsc ✅ · lint ✅ · 110 Jest tests ✅ (dates, teaching log with class names, full Prepare/notes/bookmark/mark-taught flows) · Android bundle export ✅ · manual device checklist ⏳.
 
+## Karnataka State Board switch (2026-12-04)
+- Board: CBSE → Karnataka State Board. All 46 chapters of the KTBS 2026-27 Class 6 Maths (10), Science (12) and Social Science (24) books, checked against the official PDFs; grouped by book part and (SS) History/Civics/Geography.
+- New chapter screen; a chapter with one lesson guide opens it directly (still 2 taps from Home). Chapters without a guide say so honestly.
+- Kannada UI (`kn.ts`, every string), Noto Sans Kannada font, automatic Kannada font detection in `Text`/`TextField`, `kn` in all content; validator warns about missing Kannada like Hindi.
+- English and Hindi language subjects removed (D14). `sci-magnets` linked to Science chapter 4.
+- **Open items:** teacher check of Kannada/Hindi chapter titles and summaries; Kannada translation of the full Magnets lesson; review of the Kannada UI wording.
+- **Outcome:** tsc ✅ · lint ✅ · 126 Jest tests ✅ (chapter counts and titles, chapter validation, Kannada dictionary, navigation) · Android bundle export ✅ · manual device checklist ⏳.
+
 ## Phase 5 — Visual Teaching Studio
 - Install `react-native-svg`, `expo-speech`, `expo-audio`, `expo-video`, `expo-screen-orientation` (+ keep-awake after verification).
 - Scene engine: timeline runner, element renderers, step actions.
 - Player: play/pause/replay/previous/next, caption bar, narration toggle (with voice detection), full-screen landscape presentation.
 - Video player route that appears **only** for registered, existing media.
 - Author scene lesson(s) for the reference topic.
-- **Test:** 60 fps target on low-end phone; narration with and without Hindi voice; rotation in and out of presentation.
+- Animated explainers for the important topics of each subject (D15), starting with one per subject for review.
+- **Test:** 60 fps target on low-end phone; narration with and without Kannada/Hindi voice; rotation in and out of presentation.
 
 ## Phase 6 — Classroom Activity Centre
 - Renderer per type: oral prompt deck, group activity card + timer, matching board, quiz, visual puzzle, demonstration steps, shared-device turn-taking.

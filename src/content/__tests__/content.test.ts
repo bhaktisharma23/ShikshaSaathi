@@ -4,35 +4,40 @@
  * 1. The real bundled content must load and have zero validation errors.
  * 2. Deliberately broken copies must be caught, proving the validator works.
  */
-import { buildContentStore, formatIssues, validateContent, type TopicContent } from '@/content';
-import { rawSubjects, rawTopics } from '@/content/registry';
-import { SubjectsFile, TopicContent as TopicSchema } from '@/content/schema';
-import { countMissingHindi } from '@/content/validate';
+import { buildContentStore, formatIssues, validateContent, type Chapter, type TopicContent } from '@/content';
+import { rawChapters, rawSubjects, rawTopics } from '@/content/registry';
+import { ChaptersFile, SubjectsFile, TopicContent as TopicSchema } from '@/content/schema';
+import { countMissingTranslations } from '@/content/validate';
 
 const subjectsFile = SubjectsFile.parse(rawSubjects);
+const chaptersFile = ChaptersFile.parse(rawChapters);
+const chapters = chaptersFile.chapters;
 const realTopics = rawTopics.map((t) => TopicSchema.parse(t));
 const magnets = realTopics.find((t) => t.meta.id === 'sci-magnets')!;
 
 /** Deep copy so each test can break its own version safely. */
 const copy = (topic: TopicContent): TopicContent => JSON.parse(JSON.stringify(topic));
 const errorsFor = (topic: TopicContent) =>
-  validateContent(subjectsFile, [topic]).filter((issue) => issue.severity === 'error');
+  validateContent(subjectsFile, [topic], chapters).filter((issue) => issue.severity === 'error');
+const chapterErrors = (list: Chapter[]) =>
+  formatIssues(validateContent(subjectsFile, [], list).filter((issue) => issue.severity === 'error'));
 
 describe('bundled content', () => {
   it('passes schema checks and loads into the store', () => {
-    const store = buildContentStore(rawSubjects, rawTopics);
-    expect(store.subjects.map((s) => s.id)).toEqual(['maths', 'science', 'english', 'hindi', 'social-science']);
+    const store = buildContentStore(rawSubjects, rawChapters, rawTopics);
+    expect(store.board.academicYear).toBe('2026-27');
+    expect(store.subjects.map((s) => s.id)).toEqual(['maths', 'science', 'social-science']);
     expect(store.getTopicsForSubject('science').map((t) => t.id)).toContain('sci-magnets');
     expect(store.getTopic('does-not-exist')).toBeUndefined();
   });
 
   it('has no validation errors', () => {
-    const errors = validateContent(subjectsFile, realTopics).filter((i) => i.severity === 'error');
+    const errors = validateContent(subjectsFile, realTopics, chapters).filter((i) => i.severity === 'error');
     if (errors.length > 0) throw new Error(`\n${formatIssues(errors)}`);
   });
 
   it('prints remaining draft warnings (informational)', () => {
-    const warnings = validateContent(subjectsFile, realTopics).filter((i) => i.severity === 'warning');
+    const warnings = validateContent(subjectsFile, realTopics, chapters).filter((i) => i.severity === 'warning');
     // Not a failure: drafts may have warnings (e.g. missing Hindi). They become errors on publish.
     if (warnings.length > 0) console.info(`Draft warnings:\n${formatIssues(warnings)}`);
     expect(Array.isArray(warnings)).toBe(true);
@@ -90,12 +95,13 @@ describe('validator catches broken content', () => {
     const broken = copy(magnets);
     broken.meta.status = 'published';
     broken.meta.isSample = false;
+    broken.meta.curriculum.chapterRef = '';
     const text = formatIssues(errorsFor(broken));
     expect(text).toMatch(/verifiedBy/);
     expect(text).toMatch(/verifiedOn/);
     expect(text).toMatch(/chapterRef/);
-    // Draft warnings such as missing Hindi become errors once published.
-    expect(text).toMatch(/no Hindi translation/);
+    // Draft warnings such as missing Kannada become errors once published.
+    expect(text).toMatch(/no Kannada translation/);
   });
 
   it('draft topic not marked as sample', () => {
@@ -107,12 +113,67 @@ describe('validator catches broken content', () => {
   it('schema rejects a misspelled key', () => {
     const raw = JSON.parse(JSON.stringify(rawTopics[0]));
     raw.meta.objectivs = raw.meta.objectives;
-    expect(() => buildContentStore(rawSubjects, [raw])).toThrow(/objectivs/);
+    expect(() => buildContentStore(rawSubjects, rawChapters, [raw])).toThrow(/objectivs/);
   });
 });
 
-describe('countMissingHindi()', () => {
+describe('countMissingTranslations()', () => {
+  const sample = { a: { en: 'x', kn: 'ಕ' }, b: [{ en: 'y', hi: 'य' }, { en: 'z' }] };
   it('counts LocalizedText objects without Hindi', () => {
-    expect(countMissingHindi({ a: { en: 'x' }, b: [{ en: 'y', hi: 'य' }, { en: 'z' }] })).toBe(2);
+    expect(countMissingTranslations(sample, 'hi')).toBe(2);
+  });
+  it('counts LocalizedText objects without Kannada', () => {
+    expect(countMissingTranslations(sample, 'kn')).toBe(2);
+  });
+});
+
+describe('Karnataka State Board chapters', () => {
+  const store = buildContentStore(rawSubjects, rawChapters, rawTopics);
+
+  it('lists every chapter of the 2026-27 KTBS Class 6 textbooks', () => {
+    // Counts checked against the official KTBS 2026-27 English-medium PDFs.
+    expect(store.getChaptersForSubject('maths')).toHaveLength(10);
+    expect(store.getChaptersForSubject('science')).toHaveLength(12);
+    expect(store.getChaptersForSubject('social-science')).toHaveLength(24);
+  });
+
+  it('keeps textbook titles and parts exactly as printed', () => {
+    expect(store.getChapter('math-ch10')?.title.en).toBe('The Other Side of Zero');
+    expect(store.getChapter('sci-ch12')?.title.en).toBe('Beyond Earth');
+    expect(store.getChapter('sst-ch14')?.title.en).toBe('Vijayanagara Empire and Bahamani Kingdom');
+    expect(store.getChapter('math-ch06')?.part).toBe(2);
+    expect(store.getChapter('sci-ch06')?.part).toBe(1);
+    expect(store.getChapter('sst-ch12')?.part).toBe(2);
+  });
+
+  it('has Kannada and Hindi titles and summaries for every chapter', () => {
+    for (const chapter of store.chapters) {
+      expect(countMissingTranslations(chapter, 'kn')).toBe(0);
+      expect(countMissingTranslations(chapter, 'hi')).toBe(0);
+    }
+  });
+
+  it('links the Magnets lesson guide to Science chapter 4', () => {
+    expect(store.getTopicsForChapter('sci-ch04').map((t) => t.id)).toEqual(['sci-magnets']);
+  });
+
+  it('catches a gap in chapter numbers', () => {
+    expect(chapterErrors(chapters.filter((c) => c.id !== 'math-ch03'))).toMatch(/maths: expected chapter 3, found 4/);
+  });
+
+  it('catches a chapter ID that does not match its number', () => {
+    const broken = chapters.map((c) => (c.id === 'sci-ch02' ? { ...c, id: 'sci-ch20' } : c));
+    expect(chapterErrors(broken)).toMatch(/must have ID "sci-ch02"/);
+  });
+
+  it('catches a Social Science chapter without a section', () => {
+    const broken = chapters.map((c) => (c.id === 'sst-ch01' ? { ...c, section: undefined } : c));
+    expect(chapterErrors(broken)).toMatch(/need a section/);
+  });
+
+  it('catches a topic linked to an unknown chapter', () => {
+    const broken = copy(magnets);
+    broken.meta.chapterId = 'sci-ch99';
+    expect(formatIssues(errorsFor(broken))).toMatch(/Unknown chapter "sci-ch99"/);
   });
 });

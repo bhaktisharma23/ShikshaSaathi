@@ -4,8 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button, Collapsible, EmptyState, Screen, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
-import { loadContent, useLocalize } from '@/content';
-import { countMissingHindi } from '@/content/validate';
+import { countMissingTranslations, loadContent, useLocalize } from '@/content';
 import { notes as notesRepo, useDbQuery, type Database } from '@/db';
 import type { TeacherNote } from '@/db/repositories/notes';
 import { ContentErrorScreen, subjectStyle, TopicStatusBadge } from '@/features/browse';
@@ -72,7 +71,7 @@ export default function PrepareScreen() {
         <View style={styles.header}>
           <TopicStatusBadge meta={topic.meta} />
           <Text variant="title">{L(topic.meta.title)}</Text>
-          {language === 'hi' && countMissingHindi(topic) > 0 && (
+          {language !== 'en' && countMissingTranslations(topic, language) > 0 && (
             <Text variant="caption" color={Colors.inkMuted}>
               {t('topic.englishOnly')}
             </Text>

@@ -1,5 +1,5 @@
 /**
- * Minimal translation system (no external library needed for two languages).
+ * Minimal translation system (no external library needed for three languages).
  *
  *   const t = useT();
  *   t('more.version', { version: '1.0.0' })  // → "Version 1.0.0" or "संस्करण 1.0.0"
@@ -13,13 +13,14 @@ import { getSetting, setSetting } from '@/services/settings';
 
 import { en, type StringKey } from './strings/en';
 import { hi } from './strings/hi';
+import { kn } from './strings/kn';
 import type { Language } from './types';
 
 export type { StringKey } from './strings/en';
 export type { Language } from './types';
-export { LANGUAGES } from './types';
+export { isLanguage, LANGUAGES } from './types';
 
-const DICTIONARIES: Record<Language, Record<StringKey, string>> = { en, hi };
+const DICTIONARIES: Record<Language, Record<StringKey, string>> = { en, kn, hi };
 
 export type TranslateParams = Record<string, string | number>;
 

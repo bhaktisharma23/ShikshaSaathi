@@ -14,6 +14,8 @@ describe('settings', () => {
   it('returns a saved value', async () => {
     await setSetting('ui.language', 'hi');
     expect(getSetting('ui.language')).toBe('hi');
+    await setSetting('ui.language', 'kn');
+    expect(getSetting('ui.language')).toBe('kn');
   });
 
   it('ignores an invalid stored value and falls back to the default', () => {

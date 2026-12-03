@@ -260,10 +260,10 @@ Warm and calm, inspired by paper notebooks and chalkboards, with no gradients or
 | `accent` | `#D9822B` (saffron) | Highlights, "Start class" |
 | `surface` | `#FFFFFF` | Cards |
 | `line` | `#E7DFD3` | Borders |
-| Subject colours | Maths `#3B6EA5` · Science `#2E8B57` · English `#8A4F9E` · Hindi `#B85A2A` · SS `#9A7424` | Subject chips and icons only |
+| Subject colours | Maths `#3B6EA5` · Science `#2E8B57` · SS `#9A7424` | Subject chips and icons only |
 | `success` / `danger` | `#2E7D4F` / `#B3412E` | Correct / incorrect (always paired with an icon, never colour alone) |
 
-Typography: Noto Sans + Noto Sans Devanagari (same visual family for English and Hindi), body ≥ 16 sp, respects the phone's font-size setting. All colour pairs checked for WCAG AA contrast (4.5:1).
+Typography: Noto Sans + Noto Sans Kannada + Noto Sans Devanagari (same visual family for English, Kannada and Hindi), body ≥ 16 sp, respects the phone's font-size setting. All colour pairs checked for WCAG AA contrast (4.5:1).
 
 ---
 
@@ -388,7 +388,7 @@ Keeping everything Expo Go-compatible lets you test on your phone by scanning a 
 
 | # | Risk | Impact | Mitigation |
 |---|---|---|---|
-| 1 | **Curriculum mismatch** — provisional topic names may not match current NCERT/CBSE Class 6 books | Wrong content for teachers | Verification workflow in CONTENT_STRUCTURE.md; unverified topics show a visible "Sample — not yet verified" badge; validation script blocks `published` without verification |
+| 1 | **Curriculum mismatch** — lesson guides may not match the current KTBS (Karnataka State Board) Class 6 books, which can change each year | Wrong content for teachers | Verification workflow in CONTENT_STRUCTURE.md; unverified topics show a visible "Sample — not yet verified" badge; validation script blocks `published` without verification |
 | 2 | **Hindi TTS voice missing** on many phones | Narration silent in Hindi | Check `Speech.getAvailableVoicesAsync()` at runtime; if no `hi` voice, hide Hindi narration and show "Install Hindi voice in phone settings" with steps; captions still work |
 | 3 | **Low-end Android performance** | Janky animations | Reanimated UI-thread animation, ≤ 30 elements per scene, no shadows/blur, test on a cheap device each phase, step-mode fallback |
 | 4 | **Teacher data loss** (phone lost/reset) | Results gone — no cloud | Backup/export to a JSON file shared via WhatsApp/Drive (Phase 9); import restores it |

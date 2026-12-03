@@ -90,7 +90,7 @@ describe('continue where you left off', () => {
     expect(screen.queryByText('Continue where you left off')).toBeNull();
 
     await fireEvent.press(screen.getByTestId('subject-card-science'));
-    await fireEvent.press(await screen.findByTestId('topic-row-sci-magnets'));
+    await fireEvent.press(await screen.findByTestId('chapter-row-sci-ch04'));
     expect(await screen.findByTestId('topic-sci-magnets')).toBeTruthy();
 
     // Back to the Home screen (it reloads on focus).

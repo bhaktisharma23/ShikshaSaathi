@@ -1,7 +1,7 @@
 # ShikshaSaathi — Content Structure
 
-> Status: **PROPOSED — awaiting approval.**
-> **All topic names below are PROVISIONAL.** They must pass the Curriculum Verification Step (§6) before any content is written for teachers or published.
+> Status: **Karnataka State Board, Class 6, 2026-27** (switched from CBSE on 2026-12-04).
+> The chapter list (§5) is checked against the official KTBS 2026-27 textbooks. Lesson guides must still pass the Curriculum Verification Step (§6) before they are published.
 
 ---
 
@@ -11,7 +11,7 @@
 2. **Original writing only.** We write our own explanations aligned to learning outcomes. We never copy textbook passages, exercises or illustrations.
 3. **Practical over generic.** "Explain fractions" is rejected by review. "Fold a roti/paper circle into 4 equal parts; hold up one part and ask: 'what part of the whole is this?'" is accepted.
 4. **Affordable materials.** Chalk, slate, paper, leaves, stones, bottle caps, seeds, string, sticks, newspaper, local objects.
-5. **Bilingual-ready.** Every teacher-facing and student-facing string has `en` and `hi` fields (Hindi optional during drafting, required before publish if approved).
+5. **Three languages.** Every teacher-facing and student-facing string has `en`, `kn` (Kannada) and `hi` (Hindi) fields. Kannada and Hindi are optional while drafting and required before publishing; the app falls back to English when one is missing and says so.
 6. **Traceable.** Every topic records its curriculum source and who verified it.
 7. **Honest labelling.** Unverified content shows a visible "Sample — not yet verified" badge in the app.
 
@@ -20,9 +20,10 @@
 ## 2. Hierarchy
 
 ```
-Grade (6)
- └─ Subject (5)                maths · science · english · hindi · social-science
-     └─ Topic (2 per subject)  e.g. science/magnets
+Grade (6) · Board (Karnataka State Board, 2026-27)
+ └─ Subject (3)                maths · science · social-science
+     └─ Chapter                every chapter of the official KTBS textbook (chapters.json)
+         └─ Topic (lesson guide, 0+ per chapter)  e.g. science/magnets → sci-ch04
          ├─ meta.json          ids, titles, verification, version
          ├─ preparation.json   Teacher Preparation Centre
          ├─ scenes.json        Visual Teaching Studio scene lessons
@@ -34,12 +35,11 @@ Grade (6)
 ### File location
 ```
 src/content/data/
-├─ subjects.json
+├─ subjects.json      board, subjects, textbook per subject
+├─ chapters.json      all 46 chapters (number, book part, section, title, summary)
 └─ subjects/
    ├─ maths/<topic-slug>/*.json
    ├─ science/<topic-slug>/*.json
-   ├─ english/<topic-slug>/*.json
-   ├─ hindi/<topic-slug>/*.json
    └─ social-science/<topic-slug>/*.json
 ```
 `src/content/registry.ts` imports each file statically (Metro bundler needs static imports). A future "downloadable content pack" would use the same schema, read from the file system instead.
@@ -53,6 +53,7 @@ Stable, readable, never reused:
 | Item | Pattern | Example |
 |---|---|---|
 | Subject | `<subject>` | `science` |
+| Chapter | `<subj>-ch<nn>` (must match its number) | `sci-ch04` |
 | Topic | `<subj>-<slug>` | `sci-magnets` |
 | Learning objective | `<topic>-lo<n>` | `sci-magnets-lo2` |
 | Misconception | `<topic>-mc<n>` | `sci-magnets-mc1` |
@@ -69,19 +70,33 @@ SQLite stores these IDs, so **an ID never changes meaning**. If a question is re
 
 ## 4. Schema per file (summary)
 
-`LocalizedText = { en: string; hi?: string }`
+`LocalizedText = { en: string; kn?: string; hi?: string }`
+
+### chapters.json
+```ts
+{
+  academicYear: "2026-27",
+  sourceNote: string,            // where the list was checked, and what is not yet checked
+  translationsVerified: boolean, // Kannada/Hindi titles checked by a teacher?
+  chapters: {
+    id, subjectId, number, part: 1 | 2,
+    section?: "history" | "civics" | "geography",   // required for Social Science
+    title: LocalizedText, summary: LocalizedText
+  }[]
+}
+```
 
 ### meta.json
 ```ts
 {
-  id, subjectId, grade: 6, order,
+  id, subjectId, chapterId, grade: 6, order,
   title: LocalizedText, summary: LocalizedText,
   contentVersion: "0.1.0",
   status: "draft" | "curriculum_verified" | "pedagogy_reviewed" | "published",
   isSample: boolean,
   curriculum: {
-    framework: "CBSE",
-    source: string,          // e.g. NCERT textbook title + edition year
+    framework: "Karnataka State Board",
+    source: string,          // e.g. "KTBS 2026-27, 6th English Science Part 1"
     chapterRef: string,      // chapter number/title as printed
     learningOutcomeRefs: string[],
     verifiedBy?: string, verifiedOn?: string, notes?: string
@@ -166,24 +181,21 @@ Every wrong MCQ option should link to a `misconceptionId` where possible. **This
 
 ---
 
-## 5. Provisional topics (10)
+## 5. Syllabus — Karnataka State Board, Class 6, 2026-27
 
-> NCERT released new Class 6 textbooks from 2024–25 onward. The textbook names and chapter titles below are recalled from memory and are **unverified**. They are planning placeholders only.
+Source: official textbook PDFs from the Karnataka Textbook Society, https://textbooks.karnataka.gov.in/ (English-medium books, downloaded and checked 2026-12-04).
 
-| # | Subject | Provisional topic | Topic ID | Possible source to verify | Why chosen |
-|---|---|---|---|---|---|
-| 1 | Maths | Fractions | `math-fractions` | NCERT *Ganita Prakash* (Class 6) | Foundational, highly visual, common misconceptions |
-| 2 | Maths | Perimeter and Area | `math-perimeter-area` | NCERT *Ganita Prakash* (Class 6) | Hands-on with string/grids, frequently confused pair |
-| 3 | Science | Exploring Magnets | `sci-magnets` | NCERT *Curiosity* (Class 6) | Cheap demonstrations, strong misconceptions |
-| 4 | Science | Methods of Separation | `sci-separation` | NCERT *Curiosity* (Class 6) | Uses kitchen/village materials |
-| 5 | English | Nouns and their kinds | `eng-nouns` | NCERT *Poorvi* (Class 6) + CBSE grammar outcomes | Skill-based, works with any text |
-| 6 | English | Reading comprehension: finding the main idea | `eng-main-idea` | CBSE learning outcomes | Core skill, original passages |
-| 7 | Hindi | संज्ञा (Noun) | `hin-sangya` | NCERT *Malhar* (Class 6) + व्याकरण outcomes | Foundational grammar |
-| 8 | Hindi | पर्यायवाची और विलोम शब्द | `hin-paryay-vilom` | CBSE learning outcomes | Game-friendly, oral activities |
-| 9 | Social Science | Locating places on the Earth (maps, latitude/longitude) | `sst-locating-places` | NCERT *Exploring Society: India and Beyond* (Class 6) | Visual, globe/ball demonstrations |
-| 10 | Social Science | Grassroots democracy — local government (Panchayat) | `sst-local-government` | NCERT *Exploring Society: India and Beyond* (Class 6) | Directly relevant to rural students |
+| Subject | Book (KTBS 2026-27) | Chapters | Parts |
+|---|---|---|---|
+| Mathematics | *Ganita Prakash* — KTBS edition of the NCERT book | 10 | Part 1: 1–5 · Part 2: 6–10 |
+| Science | *Curiosity* — KTBS edition of the NCERT book | 12 | Part 1: 1–6 · Part 2: 7–12 |
+| Social Science | Karnataka state textbook (History, Civics, Geography) | 24 | Part 1: 1–11 · Part 2: 12–24 |
 
-The Hindi and English topics are *skills*, not textbook chapters, so we write original passages and examples and avoid reproducing copyrighted text.
+The full list with titles is in `src/content/data/chapters.json`; the tests check the counts and several titles exactly.
+
+**Still to check (teacher):** the Kannada-medium books use an older Kannada font encoding that cannot be read as text, so the Kannada (and Hindi) chapter titles and all summaries were written for this app. `translationsVerified` stays `false` until a teacher compares them with the Kannada-medium books; until then the app shows a notice on chapter screens in Kannada and Hindi.
+
+**Lesson guides written so far:** `sci-magnets` → Science chapter 4 "Exploring Magnets" (draft, English + Hindi; Kannada for title, summary, objectives and prerequisites).
 
 ---
 
@@ -197,12 +209,12 @@ draft ──► curriculum_verified ──► pedagogy_reviewed ──► publis
 
 | Gate | Who | Checks | Evidence recorded |
 |---|---|---|---|
-| **1. Curriculum verification** | You + ideally a practising Class 6 teacher | Topic exists in the **current** NCERT Class 6 textbook / CBSE syllabus for the current academic year; chapter title and number correct; learning outcomes mapped | `curriculum.source`, `chapterRef`, `learningOutcomeRefs`, `verifiedBy`, `verifiedOn` |
-| **2. Content accuracy** | Subject teacher | Facts, answers, explanations correct; Hindi grammar correct | review notes |
+| **1. Curriculum verification** | You + ideally a practising Class 6 teacher | Topic matches the **current** KTBS Class 6 textbook for the academic year; chapter title and number correct; learning outcomes mapped | `curriculum.source`, `chapterRef`, `learningOutcomeRefs`, `verifiedBy`, `verifiedOn` |
+| **2. Content accuracy** | Subject teacher | Facts, answers, explanations correct; Kannada and Hindi language correct | review notes |
 | **3. Pedagogy review** | Experienced teacher | Steps are practical, timed, use cheap materials; misconceptions realistic | review notes |
 | **4. Publish** | You | Validation script passes; `isSample` set to `false` | `status: "published"` |
 
-Sources to check (official only): ncert.nic.in textbooks (current editions), the CBSE academic curriculum documents on cbseacademic.nic.in for the current session, and NCERT learning-outcome documents.
+Sources to check (official only): the KTBS textbooks for the current year on textbooks.karnataka.gov.in (English- and Kannada-medium), and DSERT Karnataka syllabus / learning-outcome documents (dsert.karnataka.gov.in).
 
 **Enforcement:**
 - `scripts/validate-content.ts` fails if `status` is `published` and any verification field is empty.

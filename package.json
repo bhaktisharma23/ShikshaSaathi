@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/material-symbols": "^0.4.56",
     "@expo-google-fonts/noto-sans": "^0.4.2",
     "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
     "@expo-google-fonts/noto-sans-kannada": "^0.4.3",

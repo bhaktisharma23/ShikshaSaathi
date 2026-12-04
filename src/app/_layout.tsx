@@ -28,6 +28,12 @@ import { LanguageProvider } from '@/i18n';
 SplashScreen.preventAutoHideAsync();
 
 /**
+ * Never keep the splash screen up longer than this. If a font download hangs (slow Wi-Fi in
+ * Expo Go), the app opens anyway with the system font, and the fonts appear once they arrive.
+ */
+const FONT_WAIT_LIMIT_MS = 4000;
+
+/**
  * The Android icons (expo-symbols) draw with the Material Symbols font. Each tab icon would
  * otherwise download it on its own, and in development (Expo Go) a failed download shows up
  * as an "Uncaught (in promise)" error. We load it once here, retrying a slow Wi-Fi hiccup.
@@ -75,11 +81,20 @@ export default function RootLayout() {
   });
 
   const [iconFontReady, setIconFontReady] = useState(false);
+  const [waitedTooLong, setWaitedTooLong] = useState(false);
   useEffect(() => {
     preloadIconFont().finally(() => setIconFontReady(true));
+    const timer = setTimeout(() => setWaitedTooLong(true), FONT_WAIT_LIMIT_MS);
+    return () => clearTimeout(timer);
   }, []);
   const textFontsReady = fontsLoaded || Boolean(fontError);
-  const ready = textFontsReady && iconFontReady;
+  const ready = (textFontsReady && iconFontReady) || waitedTooLong;
+
+  useEffect(() => {
+    if (waitedTooLong && !(textFontsReady && iconFontReady)) {
+      console.warn('[fonts] still downloading after 4 s; opening the app with the system font');
+    }
+  }, [waitedTooLong, textFontsReady, iconFontReady]);
 
   useEffect(() => {
     if (fontError) {

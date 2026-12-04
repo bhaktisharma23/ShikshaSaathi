@@ -14,6 +14,8 @@ export default function TabsLayout() {
     <NativeTabs
       backgroundColor={Colors.surface}
       indicatorColor={Colors.primarySoft}
+      // Always show every tab's name, so the tabs stay findable even if an icon fails to load.
+      labelVisibilityMode="labeled"
       tintColor={Colors.primary}
       iconColor={{ default: Colors.inkMuted, selected: Colors.primary }}
       labelStyle={{ default: { color: Colors.inkMuted }, selected: { color: Colors.primary } }}>

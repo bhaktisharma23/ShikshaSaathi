@@ -1,6 +1,6 @@
 # ShikshaSaathi — Development Plan
 
-> Status: **APPROVED 2026-11-20** (all recommendations D1–D11 accepted). Phases 1–4 complete. **2026-12-04: switched to Karnataka State Board (D12–D15)** — awaiting review before the animation work (Phase 5).
+> Status: **APPROVED 2026-11-20** (all recommendations D1–D11 accepted). Phases 1–4 complete. **2026-12-04: switched to Karnataka State Board (D12–D15)**. First three animations built (Phase 5, part 1) — awaiting review.
 
 Each phase ends with: `npx tsc --noEmit` ✅ · `npx expo lint` ✅ · unit tests ✅ · the phase's manual checklist on a real Android phone ✅ · a short explanation of what was built and why.
 
@@ -92,6 +92,9 @@ Each phase ends with: `npx tsc --noEmit` ✅ · `npx expo lint` ✅ · unit test
 - Video player route that appears **only** for registered, existing media.
 - Author scene lesson(s) for the reference topic.
 - Animated explainers for the important topics of each subject (D15), starting with one per subject for review.
+- **Part 1 done (2026-12-04):** `react-native-svg` added (in Expo Go). Step-based player (Previous / Next / Start again, step dots, caption read by TalkBack, respects the phone's reduce-motion setting). Three scenes, 6 steps each: Maths Ch 7 Fractions (halves, quarters, 2/4 = 1/2, number line, unequal parts), Science Ch 4 Exploring Magnets (poles, pins, attract, repel, hanging magnet, compass), Social Science Ch 10 Globe and Maps (rotation, tilted axis, latitudes, longitudes + finding a place, globe → map, parts of a map). Captions and labels in `animations.json` (EN/KN/HI, translations not yet teacher-checked). Reachable from the chapter list ("Animation" badge), chapter screen and the topic hub's "Teach visually" row.
+- **Outcome (part 1):** tsc ✅ · lint ✅ · 146 Jest tests ✅ (scene/content agreement, translations, player controls, every step of every scene with and without reduced motion, navigation) · Android bundle export ✅ · on-device check ⏳ (smoothness on a low-end phone; long Kannada labels in the globe scene).
+- **Still to do in Phase 5:** narration (`expo-speech`), full-screen landscape presentation, more animations per subject.
 - **Test:** 60 fps target on low-end phone; narration with and without Kannada/Hindi voice; rotation in and out of presentation.
 
 ## Phase 6 — Classroom Activity Centre

@@ -67,15 +67,22 @@ export default function SubjectScreen() {
             <Section key={group.key} title={groupTitle(group)}>
               {group.chapters.map((chapter) => {
                 const hasGuide = store.getTopicsForChapter(chapter.id).length > 0;
+                const hasAnimation = store.getAnimationsForChapter(chapter.id).length > 0;
                 return (
                   <ListRow
                     key={chapter.id}
                     icon={style.icon}
-                    iconColor={hasGuide ? style.main : Colors.inkMuted}
-                    iconBackground={hasGuide ? style.soft : Colors.paper}
+                    iconColor={hasGuide || hasAnimation ? style.main : Colors.inkMuted}
+                    iconBackground={hasGuide || hasAnimation ? style.soft : Colors.paper}
                     title={L(chapter.title)}
                     subtitle={t('chapter.number', { n: chapter.number })}
-                    trailing={hasGuide ? <Badge label={t('chapter.guideReady')} tone="success" icon="check_circle" /> : undefined}
+                    trailing={
+                      hasGuide ? (
+                        <Badge label={t('chapter.guideReady')} tone="success" icon="check_circle" />
+                      ) : hasAnimation ? (
+                        <Badge label={t('animation.badge')} tone="info" icon="play_circle" />
+                      ) : undefined
+                    }
                     onPress={() => openChapter(chapter)}
                     testID={`chapter-row-${chapter.id}`}
                   />

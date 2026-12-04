@@ -26,3 +26,6 @@ jest.mock('expo-sqlite', () => ({
 jest.mock('expo-crypto', () => ({
   randomUUID: () => require('node:crypto').randomUUID(),
 }));
+
+// Reanimated → its test mode (animations run on Jest's timers instead of the UI thread).
+require('react-native-reanimated').setUpTests();

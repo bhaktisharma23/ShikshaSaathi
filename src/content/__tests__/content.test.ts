@@ -5,8 +5,8 @@
  * 2. Deliberately broken copies must be caught, proving the validator works.
  */
 import { buildContentStore, formatIssues, validateContent, type Chapter, type TopicContent } from '@/content';
-import { rawChapters, rawSubjects, rawTopics } from '@/content/registry';
-import { ChaptersFile, SubjectsFile, TopicContent as TopicSchema } from '@/content/schema';
+import { rawAnimations, rawChapters, rawSubjects, rawTopics } from '@/content/registry';
+import { AnimationsFile, ChaptersFile, SubjectsFile, TopicContent as TopicSchema } from '@/content/schema';
 import { countMissingTranslations } from '@/content/validate';
 
 const subjectsFile = SubjectsFile.parse(rawSubjects);
@@ -24,7 +24,7 @@ const chapterErrors = (list: Chapter[]) =>
 
 describe('bundled content', () => {
   it('passes schema checks and loads into the store', () => {
-    const store = buildContentStore(rawSubjects, rawChapters, rawTopics);
+    const store = buildContentStore(rawSubjects, rawChapters, rawTopics, rawAnimations);
     expect(store.board.academicYear).toBe('2026-27');
     expect(store.subjects.map((s) => s.id)).toEqual(['maths', 'science', 'social-science']);
     expect(store.getTopicsForSubject('science').map((t) => t.id)).toContain('sci-magnets');
@@ -169,6 +169,14 @@ describe('Karnataka State Board chapters', () => {
   it('catches a Social Science chapter without a section', () => {
     const broken = chapters.map((c) => (c.id === 'sst-ch01' ? { ...c, section: undefined } : c));
     expect(chapterErrors(broken)).toMatch(/need a section/);
+  });
+
+  it('catches an animation linked to an unknown chapter', () => {
+    const animations = AnimationsFile.parse(rawAnimations).animations;
+    const broken = animations.map((a, i) => (i === 0 ? { ...a, chapterId: 'math-ch99' } : a));
+    const text = formatIssues(validateContent(subjectsFile, [], chapters, broken).filter((i) => i.severity === 'error'));
+    expect(text).toMatch(/Unknown chapter "math-ch99"/);
+    expect(text).toMatch(/must start with "math-ch99-anim"/);
   });
 
   it('catches a topic linked to an unknown chapter', () => {

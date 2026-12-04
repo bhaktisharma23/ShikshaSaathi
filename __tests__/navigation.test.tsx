@@ -79,6 +79,28 @@ describe('teach flow', () => {
     expect(screen.getByText('4 assessments · 18 questions')).toBeTruthy();
   });
 
+  it('opens the Fractions animation from the Maths chapter list', async () => {
+    await renderRouter(APP_DIR, { initialUrl: '/subject/maths' });
+    expect(screen.getByText('Animation')).toBeTruthy();
+    await fireEvent.press(await screen.findByTestId('chapter-row-math-ch07'));
+    await fireEvent.press(await screen.findByTestId('animation-row-math-ch07-anim1'));
+    expect(await screen.findByTestId('animation-math-ch07-anim1')).toBeTruthy();
+    expect(screen.getByText('Step 1 of 6')).toBeTruthy();
+  });
+
+  it('opens the Magnets animation from the topic hub', async () => {
+    await renderRouter(APP_DIR, { initialUrl: '/topic/sci-magnets' });
+    expect(await screen.findByText('1 animation')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('open-visuals'));
+    expect(await screen.findByTestId('animation-sci-ch04-anim1')).toBeTruthy();
+  });
+
+  it('opens the Globe and Maps animation directly', async () => {
+    await renderRouter(APP_DIR, { initialUrl: '/animation/sst-ch10-anim1' });
+    expect(await screen.findByTestId('animation-sst-ch10-anim1')).toBeTruthy();
+    expect(screen.getByText('From the globe to a map')).toBeTruthy();
+  });
+
   it('handles an unknown topic or subject without crashing', async () => {
     await renderRouter(APP_DIR, { initialUrl: '/topic/does-not-exist' });
     expect(await screen.findByText('Topic not found')).toBeTruthy();
@@ -86,5 +108,7 @@ describe('teach flow', () => {
     expect(await screen.findByText('Subject not found')).toBeTruthy();
     await renderRouter(APP_DIR, { initialUrl: '/chapter/sci-ch99' });
     expect(await screen.findByText('Chapter not found')).toBeTruthy();
+    await renderRouter(APP_DIR, { initialUrl: '/animation/sci-ch99-anim1' });
+    expect(await screen.findByText('Animation not found')).toBeTruthy();
   });
 });

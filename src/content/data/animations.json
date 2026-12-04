@@ -1,0 +1,203 @@
+{
+  "translationsVerified": false,
+  "animations": [
+    {
+      "id": "math-ch07-anim1",
+      "chapterId": "math-ch07",
+      "scene": "fractions",
+      "title": { "en": "Equal parts of a whole", "kn": "ಪೂರ್ಣದ ಸಮಾನ ಭಾಗಗಳು", "hi": "पूरे के बराबर भाग" },
+      "summary": {
+        "en": "Halves and quarters of a bar, equivalent fractions, fractions on the number line, and why parts must be equal.",
+        "kn": "ಪಟ್ಟಿಯ ಅರ್ಧ ಮತ್ತು ಕಾಲು ಭಾಗಗಳು, ಸಮಾನ ಭಿನ್ನರಾಶಿಗಳು, ಸಂಖ್ಯಾರೇಖೆಯ ಮೇಲೆ ಭಿನ್ನರಾಶಿಗಳು, ಮತ್ತು ಭಾಗಗಳು ಏಕೆ ಸಮವಾಗಿರಬೇಕು.",
+        "hi": "पट्टी के आधे और चौथाई भाग, तुल्य भिन्न, संख्या रेखा पर भिन्न, और भाग बराबर क्यों होने चाहिए।"
+      },
+      "steps": [
+        {
+          "caption": {
+            "en": "This chikki bar is one whole.",
+            "kn": "ಈ ಚಿಕ್ಕಿ ಪಟ್ಟಿ ಒಂದು ಪೂರ್ಣ.",
+            "hi": "यह चिक्की की पट्टी एक पूरा है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Cut it into 2 equal parts. Each part is one half, written 1/2.",
+            "kn": "ಇದನ್ನು 2 ಸಮಾನ ಭಾಗಗಳಾಗಿ ಕತ್ತರಿಸಿ. ಪ್ರತಿ ಭಾಗ ಒಂದು ಅರ್ಧ, ಅದನ್ನು 1/2 ಎಂದು ಬರೆಯುತ್ತೇವೆ.",
+            "hi": "इसे 2 बराबर भागों में काटें। हर भाग एक आधा है, जिसे 1/2 लिखते हैं।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Cut the same bar into 4 equal parts. Each part is one quarter, 1/4. More equal parts means each part is smaller.",
+            "kn": "ಅದೇ ಪಟ್ಟಿಯನ್ನು 4 ಸಮಾನ ಭಾಗಗಳಾಗಿ ಕತ್ತರಿಸಿ. ಪ್ರತಿ ಭಾಗ ಒಂದು ಕಾಲು, 1/4. ಸಮಾನ ಭಾಗಗಳು ಹೆಚ್ಚಾದಷ್ಟೂ ಪ್ರತಿ ಭಾಗ ಚಿಕ್ಕದಾಗುತ್ತದೆ.",
+            "hi": "उसी पट्टी को 4 बराबर भागों में काटें। हर भाग एक चौथाई है, 1/4। बराबर भाग जितने ज़्यादा, हर भाग उतना छोटा।"
+          }
+        },
+        {
+          "caption": {
+            "en": "2 quarters cover the same amount as 1 half, so 2/4 = 1/2. These are equivalent fractions.",
+            "kn": "2 ಕಾಲು ಭಾಗಗಳು 1 ಅರ್ಧದಷ್ಟೇ ಜಾಗವನ್ನು ಆವರಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ 2/4 = 1/2. ಇವು ಸಮಾನ ಭಿನ್ನರಾಶಿಗಳು.",
+            "hi": "2 चौथाई उतना ही हिस्सा घेरते हैं जितना 1 आधा, इसलिए 2/4 = 1/2। ये तुल्य भिन्न हैं।"
+          }
+        },
+        {
+          "caption": {
+            "en": "On a number line, split the length from 0 to 1 into 4 equal parts. The dot moves to 1/4, then 2/4, then 3/4.",
+            "kn": "ಸಂಖ್ಯಾರೇಖೆಯ ಮೇಲೆ 0 ಯಿಂದ 1 ರವರೆಗಿನ ಉದ್ದವನ್ನು 4 ಸಮಾನ ಭಾಗಗಳಾಗಿ ವಿಭಾಗಿಸಿ. ಚುಕ್ಕೆ 1/4, ನಂತರ 2/4, ನಂತರ 3/4 ಕ್ಕೆ ಚಲಿಸುತ್ತದೆ.",
+            "hi": "संख्या रेखा पर 0 से 1 तक की लंबाई को 4 बराबर भागों में बाँटें। बिंदु 1/4, फिर 2/4, फिर 3/4 पर जाता है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "These parts are not equal, so they are not quarters. The parts of a fraction must always be equal.",
+            "kn": "ಈ ಭಾಗಗಳು ಸಮವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವು ಕಾಲು ಭಾಗಗಳಲ್ಲ. ಭಿನ್ನರಾಶಿಯ ಭಾಗಗಳು ಯಾವಾಗಲೂ ಸಮವಾಗಿರಬೇಕು.",
+            "hi": "ये भाग बराबर नहीं हैं, इसलिए ये चौथाई नहीं हैं। भिन्न के भाग हमेशा बराबर होने चाहिए।"
+          }
+        }
+      ],
+      "labels": {
+        "whole": { "en": "1 whole", "kn": "1 ಪೂರ್ಣ", "hi": "1 पूरा" },
+        "notEqual": { "en": "Not equal parts", "kn": "ಸಮಾನ ಭಾಗಗಳಲ್ಲ", "hi": "बराबर भाग नहीं" }
+      }
+    },
+    {
+      "id": "sci-ch04-anim1",
+      "chapterId": "sci-ch04",
+      "scene": "magnets",
+      "title": { "en": "Poles, attraction and repulsion", "kn": "ಧ್ರುವಗಳು, ಆಕರ್ಷಣೆ ಮತ್ತು ವಿಕರ್ಷಣೆ", "hi": "ध्रुव, आकर्षण और प्रतिकर्षण" },
+      "summary": {
+        "en": "The poles of a bar magnet, where iron pins stick, how like and unlike poles behave, and how a compass finds north.",
+        "kn": "ದಂಡಕಾಂತದ ಧ್ರುವಗಳು, ಕಬ್ಬಿಣದ ಗುಂಡುಸೂಜಿಗಳು ಎಲ್ಲಿ ಅಂಟಿಕೊಳ್ಳುತ್ತವೆ, ಸಜಾತೀಯ ಮತ್ತು ವಿಜಾತೀಯ ಧ್ರುವಗಳ ವರ್ತನೆ, ಮತ್ತು ದಿಕ್ಸೂಚಿ ಉತ್ತರವನ್ನು ಹೇಗೆ ತೋರಿಸುತ್ತದೆ.",
+        "hi": "छड़ चुंबक के ध्रुव, लोहे की पिनें कहाँ चिपकती हैं, समान और असमान ध्रुवों का व्यवहार, और कंपास उत्तर कैसे बताता है।"
+      },
+      "steps": [
+        {
+          "caption": {
+            "en": "A bar magnet has two ends called poles: a North pole (N) and a South pole (S).",
+            "kn": "ದಂಡಕಾಂತಕ್ಕೆ ಧ್ರುವಗಳು ಎಂಬ ಎರಡು ತುದಿಗಳಿವೆ: ಉತ್ತರ ಧ್ರುವ (ಉ) ಮತ್ತು ದಕ್ಷಿಣ ಧ್ರುವ (ದ).",
+            "hi": "छड़ चुंबक के दो सिरे होते हैं जिन्हें ध्रुव कहते हैं: उत्तरी ध्रुव (उ) और दक्षिणी ध्रुव (द)।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Bring iron pins near the magnet. Most of them stick near the poles, because the attraction is strongest there.",
+            "kn": "ಕಬ್ಬಿಣದ ಗುಂಡುಸೂಜಿಗಳನ್ನು ಕಾಂತದ ಬಳಿ ತನ್ನಿ. ಹೆಚ್ಚಿನವು ಧ್ರುವಗಳ ಬಳಿ ಅಂಟಿಕೊಳ್ಳುತ್ತವೆ, ಏಕೆಂದರೆ ಅಲ್ಲಿ ಆಕರ್ಷಣೆ ಅತ್ಯಂತ ಹೆಚ್ಚು.",
+            "hi": "लोहे की पिनें चुंबक के पास लाएँ। ज़्यादातर पिनें ध्रुवों के पास चिपकती हैं, क्योंकि वहाँ आकर्षण सबसे अधिक होता है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Unlike poles attract: the North pole of one magnet pulls the South pole of another.",
+            "kn": "ವಿಜಾತೀಯ ಧ್ರುವಗಳು ಆಕರ್ಷಿಸುತ್ತವೆ: ಒಂದು ಕಾಂತದ ಉತ್ತರ ಧ್ರುವ ಇನ್ನೊಂದು ಕಾಂತದ ದಕ್ಷಿಣ ಧ್ರುವವನ್ನು ಸೆಳೆಯುತ್ತದೆ.",
+            "hi": "असमान ध्रुव आकर्षित करते हैं: एक चुंबक का उत्तरी ध्रुव दूसरे चुंबक के दक्षिणी ध्रुव को खींचता है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Like poles repel: two North poles push each other away. Repulsion is the sure test for a magnet.",
+            "kn": "ಸಜಾತೀಯ ಧ್ರುವಗಳು ವಿಕರ್ಷಿಸುತ್ತವೆ: ಎರಡು ಉತ್ತರ ಧ್ರುವಗಳು ಒಂದನ್ನೊಂದು ದೂರ ತಳ್ಳುತ್ತವೆ. ವಿಕರ್ಷಣೆಯೇ ಕಾಂತವನ್ನು ಗುರುತಿಸುವ ಖಚಿತ ಪರೀಕ್ಷೆ.",
+            "hi": "समान ध्रुव प्रतिकर्षित करते हैं: दो उत्तरी ध्रुव एक-दूसरे को दूर धकेलते हैं। प्रतिकर्षण ही चुंबक की पक्की पहचान है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "A freely hanging magnet turns and always comes to rest in the north–south direction.",
+            "kn": "ಮುಕ್ತವಾಗಿ ತೂಗುಹಾಕಿದ ಕಾಂತವು ತಿರುಗಿ ಯಾವಾಗಲೂ ಉತ್ತರ–ದಕ್ಷಿಣ ದಿಕ್ಕಿನಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ.",
+            "hi": "स्वतंत्र रूप से लटका चुंबक घूमकर हमेशा उत्तर–दक्षिण दिशा में रुकता है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "A compass needle is a small magnet. It settles north–south, so we can use it to find directions.",
+            "kn": "ದಿಕ್ಸೂಚಿಯ ಮುಳ್ಳು ಒಂದು ಚಿಕ್ಕ ಕಾಂತ. ಅದು ಉತ್ತರ–ದಕ್ಷಿಣವಾಗಿ ನಿಲ್ಲುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದರಿಂದ ದಿಕ್ಕುಗಳನ್ನು ಕಂಡುಹಿಡಿಯಬಹುದು.",
+            "hi": "कंपास की सुई एक छोटा चुंबक है। यह उत्तर–दक्षिण में रुकती है, इसलिए इससे दिशाएँ पता कर सकते हैं।"
+          }
+        }
+      ],
+      "labels": {
+        "north": { "en": "N", "kn": "ಉ", "hi": "उ" },
+        "south": { "en": "S", "kn": "ದ", "hi": "द" },
+        "east": { "en": "E", "kn": "ಪೂ", "hi": "पू" },
+        "west": { "en": "W", "kn": "ಪ", "hi": "प" },
+        "pins": { "en": "Iron pins", "kn": "ಕಬ್ಬಿಣದ ಗುಂಡುಸೂಜಿಗಳು", "hi": "लोहे की पिनें" },
+        "attract": { "en": "Attract", "kn": "ಆಕರ್ಷಣೆ", "hi": "आकर्षण" },
+        "repel": { "en": "Repel", "kn": "ವಿಕರ್ಷಣೆ", "hi": "प्रतिकर्षण" },
+        "thread": { "en": "Thread", "kn": "ದಾರ", "hi": "धागा" }
+      }
+    },
+    {
+      "id": "sst-ch10-anim1",
+      "chapterId": "sst-ch10",
+      "scene": "globe-map",
+      "title": { "en": "From the globe to a map", "kn": "ಗೋಳದಿಂದ ನಕ್ಷೆಯವರೆಗೆ", "hi": "ग्लोब से मानचित्र तक" },
+      "summary": {
+        "en": "The globe as a model of the Earth, its axis, lines of latitude and longitude, and how a map shows the Earth on a flat surface.",
+        "kn": "ಭೂಮಿಯ ಮಾದರಿಯಾಗಿ ಗೋಳ, ಅದರ ಅಕ್ಷ, ಅಕ್ಷಾಂಶ ಮತ್ತು ರೇಖಾಂಶ ರೇಖೆಗಳು, ಮತ್ತು ನಕ್ಷೆ ಭೂಮಿಯನ್ನು ಸಮತಟ್ಟಾದ ಮೇಲ್ಮೈಯಲ್ಲಿ ಹೇಗೆ ತೋರಿಸುತ್ತದೆ.",
+        "hi": "पृथ्वी के मॉडल के रूप में ग्लोब, उसका अक्ष, अक्षांश और देशांतर रेखाएँ, और मानचित्र पृथ्वी को समतल सतह पर कैसे दिखाता है।"
+      },
+      "steps": [
+        {
+          "caption": {
+            "en": "A globe is a small model of the Earth. We can turn it to see every side, just as the Earth rotates.",
+            "kn": "ಗೋಳವು ಭೂಮಿಯ ಚಿಕ್ಕ ಮಾದರಿ. ಭೂಮಿ ತಿರುಗುವಂತೆಯೇ, ಅದನ್ನು ತಿರುಗಿಸಿ ಎಲ್ಲಾ ಬದಿಗಳನ್ನು ನೋಡಬಹುದು.",
+            "hi": "ग्लोब पृथ्वी का छोटा मॉडल है। जैसे पृथ्वी घूमती है, वैसे ही इसे घुमाकर हर तरफ़ देख सकते हैं।"
+          }
+        },
+        {
+          "caption": {
+            "en": "The globe turns on its axis, an imaginary line through the North Pole and the South Pole. The axis is tilted.",
+            "kn": "ಗೋಳವು ತನ್ನ ಅಕ್ಷದ ಮೇಲೆ ತಿರುಗುತ್ತದೆ. ಅಕ್ಷ ಉತ್ತರ ಧ್ರುವ ಮತ್ತು ದಕ್ಷಿಣ ಧ್ರುವದ ಮೂಲಕ ಹಾದುಹೋಗುವ ಕಾಲ್ಪನಿಕ ರೇಖೆ. ಅಕ್ಷ ಓರೆಯಾಗಿದೆ.",
+            "hi": "ग्लोब अपने अक्ष पर घूमता है। अक्ष उत्तरी ध्रुव और दक्षिणी ध्रुव से होकर जाने वाली एक काल्पनिक रेखा है। अक्ष झुका हुआ है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Lines of latitude run east–west around the globe. The Equator divides it into two halves. The tropics and the polar circles are other important latitudes.",
+            "kn": "ಅಕ್ಷಾಂಶ ರೇಖೆಗಳು ಗೋಳದ ಸುತ್ತ ಪೂರ್ವ–ಪಶ್ಚಿಮವಾಗಿ ಹಾದುಹೋಗುತ್ತವೆ. ಸಮಭಾಜಕ ವೃತ್ತ ಗೋಳವನ್ನು ಎರಡು ಅರ್ಧಗಳಾಗಿ ವಿಭಾಗಿಸುತ್ತದೆ. ಸಂಕ್ರಾಂತಿ ವೃತ್ತಗಳು ಮತ್ತು ಧ್ರುವ ವೃತ್ತಗಳು ಇತರ ಪ್ರಮುಖ ಅಕ್ಷಾಂಶಗಳು.",
+            "hi": "अक्षांश रेखाएँ ग्लोब के चारों ओर पूर्व–पश्चिम दिशा में चलती हैं। भूमध्य रेखा ग्लोब को दो आधे भागों में बाँटती है। कर्क और मकर रेखा तथा ध्रुवीय वृत्त अन्य महत्वपूर्ण अक्षांश हैं।"
+          }
+        },
+        {
+          "caption": {
+            "en": "Lines of longitude run from pole to pole. The Prime Meridian is 0°. A place is found where its latitude and longitude lines cross.",
+            "kn": "ರೇಖಾಂಶ ರೇಖೆಗಳು ಒಂದು ಧ್ರುವದಿಂದ ಇನ್ನೊಂದು ಧ್ರುವಕ್ಕೆ ಹಾದುಹೋಗುತ್ತವೆ. ಪ್ರಧಾನ ಮಧ್ಯಾಹ್ನ ರೇಖೆ 0°. ಒಂದು ಸ್ಥಳದ ಅಕ್ಷಾಂಶ ಮತ್ತು ರೇಖಾಂಶ ರೇಖೆಗಳು ಸಂಧಿಸುವಲ್ಲಿ ಆ ಸ್ಥಳ ಸಿಗುತ್ತದೆ.",
+            "hi": "देशांतर रेखाएँ एक ध्रुव से दूसरे ध्रुव तक जाती हैं। प्रधान मध्याह्न रेखा 0° है। किसी स्थान की अक्षांश और देशांतर रेखाएँ जहाँ मिलती हैं, वहीं वह स्थान मिलता है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "A map is a drawing of the Earth, or a part of it, on a flat surface according to scale. It is easy to carry and can show more detail.",
+            "kn": "ನಕ್ಷೆಯು ಭೂಮಿಯ ಅಥವಾ ಅದರ ಒಂದು ಭಾಗದ, ಪ್ರಮಾಣಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಸಮತಟ್ಟಾದ ಮೇಲ್ಮೈ ಮೇಲೆ ಬರೆದ ಚಿತ್ರ. ಇದನ್ನು ಸುಲಭವಾಗಿ ಕೊಂಡೊಯ್ಯಬಹುದು ಮತ್ತು ಹೆಚ್ಚು ವಿವರಗಳನ್ನು ತೋರಿಸಬಹುದು.",
+            "hi": "मानचित्र पृथ्वी या उसके किसी भाग का पैमाने के अनुसार समतल सतह पर बना चित्र है। इसे आसानी से ले जा सकते हैं और इसमें अधिक विवरण दिखाया जा सकता है।"
+          }
+        },
+        {
+          "caption": {
+            "en": "A good map has a title, a scale, lines of latitude and longitude, a direction sign and an index.",
+            "kn": "ಉತ್ತಮ ನಕ್ಷೆಯಲ್ಲಿ ಶೀರ್ಷಿಕೆ, ಪ್ರಮಾಣ, ಅಕ್ಷಾಂಶ ಮತ್ತು ರೇಖಾಂಶ ರೇಖೆಗಳು, ದಿಕ್ಕಿನ ಸಂಕೇತ ಮತ್ತು ಸೂಚಿ ಇರುತ್ತವೆ.",
+            "hi": "अच्छे मानचित्र में शीर्षक, पैमाना, अक्षांश और देशांतर रेखाएँ, दिशा चिह्न और संकेत-सूची होती है।"
+          }
+        }
+      ],
+      "labels": {
+        "northPole": { "en": "North Pole", "kn": "ಉತ್ತರ ಧ್ರುವ", "hi": "उत्तरी ध्रुव" },
+        "southPole": { "en": "South Pole", "kn": "ದಕ್ಷಿಣ ಧ್ರುವ", "hi": "दक्षिणी ध्रुव" },
+        "axis": { "en": "Axis", "kn": "ಅಕ್ಷ", "hi": "अक्ष" },
+        "arcticCircle": { "en": "Arctic Circle", "kn": "ಆರ್ಕ್ಟಿಕ್ ವೃತ್ತ", "hi": "आर्कटिक वृत्त" },
+        "tropicOfCancer": { "en": "Tropic of Cancer", "kn": "ಕರ್ಕಾಟಕ ಸಂಕ್ರಾಂತಿ ವೃತ್ತ", "hi": "कर्क रेखा" },
+        "equator": { "en": "Equator", "kn": "ಸಮಭಾಜಕ ವೃತ್ತ", "hi": "भूमध्य रेखा" },
+        "tropicOfCapricorn": { "en": "Tropic of Capricorn", "kn": "ಮಕರ ಸಂಕ್ರಾಂತಿ ವೃತ್ತ", "hi": "मकर रेखा" },
+        "antarcticCircle": { "en": "Antarctic Circle", "kn": "ಅಂಟಾರ್ಕ್ಟಿಕ್ ವೃತ್ತ", "hi": "अंटार्कटिक वृत्त" },
+        "primeMeridian": { "en": "Prime Meridian 0°", "kn": "ಪ್ರಧಾನ ಮಧ್ಯಾಹ್ನ ರೇಖೆ 0°", "hi": "प्रधान मध्याह्न रेखा 0°" },
+        "place": { "en": "A place", "kn": "ಒಂದು ಸ್ಥಳ", "hi": "एक स्थान" },
+        "globe": { "en": "Globe", "kn": "ಗೋಳ", "hi": "ग्लोब" },
+        "map": { "en": "Map", "kn": "ನಕ್ಷೆ", "hi": "मानचित्र" },
+        "title": { "en": "Title", "kn": "ಶೀರ್ಷಿಕೆ", "hi": "शीर्षक" },
+        "scale": { "en": "Scale", "kn": "ಪ್ರಮಾಣ", "hi": "पैमाना" },
+        "direction": { "en": "Direction", "kn": "ದಿಕ್ಕು", "hi": "दिशा" },
+        "index": { "en": "Index", "kn": "ಸೂಚಿ", "hi": "संकेत-सूची" },
+        "north": { "en": "N", "kn": "ಉ", "hi": "उ" }
+      }
+    }
+  ]
+}

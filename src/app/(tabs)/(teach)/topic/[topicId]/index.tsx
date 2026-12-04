@@ -13,7 +13,7 @@ import { useLanguage, useT } from '@/i18n';
 
 /**
  * Topic Hub: everything about one topic in one place.
- * Tool rows become tappable as their screens are built (Prepare: done; Visuals: Phase 5,
+ * Tool rows become tappable as their screens are built (Prepare: done; Visuals: animations for the chapter,
  * Activities: 6, Assess: 7). Counts shown are real counts from the content files.
  * Also: Mark as taught, Save (bookmark), and the teaching record for this topic.
  */
@@ -64,6 +64,7 @@ export default function TopicHubScreen() {
   const isSample = meta.isSample || meta.status !== 'published';
   const showEnglishOnly = language !== 'en' && countMissingTranslations(topic, language) > 0;
   const comingSoon = <Badge label={t('common.comingSoon')} />;
+  const animations = content.store.getAnimationsForChapter(meta.chapterId);
   const bookmarked = teacherData.data?.bookmarked ?? false;
   const log = teacherData.data?.log ?? [];
   const statusLabel = { taught: t('taught.status.taught'), revisited: t('taught.status.revisited'), planned: t('taught.status.planned') };
@@ -162,8 +163,23 @@ export default function TopicHubScreen() {
             iconColor={style.main}
             iconBackground={style.soft}
             title={t('topic.tool.visuals')}
-            subtitle={t('topic.tool.notAuthored')}
-            trailing={comingSoon}
+            subtitle={
+              animations.length === 0
+                ? t('topic.tool.notAuthored')
+                : animations.length === 1
+                  ? t('animation.count.one')
+                  : t('animation.count.other', { count: animations.length })
+            }
+            trailing={animations.length === 0 ? comingSoon : undefined}
+            onPress={
+              animations.length === 0
+                ? undefined
+                : () =>
+                    animations.length === 1
+                      ? router.push({ pathname: '/animation/[animationId]', params: { animationId: animations[0].id } })
+                      : router.push({ pathname: '/chapter/[chapterId]', params: { chapterId: meta.chapterId } })
+            }
+            testID="open-visuals"
           />
           <ListRow
             icon="groups"

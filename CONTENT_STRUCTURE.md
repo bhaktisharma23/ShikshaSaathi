@@ -37,6 +37,7 @@ Grade (6) · Board (Karnataka State Board, 2026-27)
 src/content/data/
 ├─ subjects.json      board, subjects, textbook per subject
 ├─ chapters.json      all 46 chapters (number, book part, section, title, summary)
+├─ animations.json    animated explainers: captions per step and on-screen labels (EN/KN/HI)
 └─ subjects/
    ├─ maths/<topic-slug>/*.json
    ├─ science/<topic-slug>/*.json
@@ -85,6 +86,21 @@ SQLite stores these IDs, so **an ID never changes meaning**. If a question is re
   }[]
 }
 ```
+
+### animations.json
+```ts
+{
+  translationsVerified: boolean,   // Kannada/Hindi captions checked by a teacher?
+  animations: {
+    id: "<chapterId>-anim<n>",      // e.g. "sci-ch04-anim1"
+    chapterId, scene: "fractions" | "magnets" | "globe-map",
+    title: LocalizedText, summary: LocalizedText,
+    steps: { caption: LocalizedText }[],          // count must equal the scene's stepCount
+    labels: Record<string, LocalizedText>         // every key the scene draws (e.g. "equator")
+  }[]
+}
+```
+The moving pictures are code in `src/features/animations/scenes/`; every word shown is in this file, so it can be translated and checked like any other content. A test fails if the steps or labels in the JSON do not match the scene code.
 
 ### meta.json
 ```ts

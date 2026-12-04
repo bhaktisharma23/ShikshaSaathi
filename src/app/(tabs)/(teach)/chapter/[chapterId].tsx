@@ -8,7 +8,7 @@ import { ContentErrorScreen, subjectStyle, TopicStatusBadge } from '@/features/b
 import { useLanguage, useT } from '@/i18n';
 
 /**
- * One textbook chapter: where it is in the book, what it covers, and its lesson guides.
+ * One textbook chapter: where it is in the book, what it covers, its animations and its lesson guides.
  * Chapters whose guide is not written yet say so honestly instead of showing fake content.
  */
 export default function ChapterScreen() {
@@ -39,6 +39,7 @@ export default function ChapterScreen() {
 
   const style = subjectStyle(subject.id);
   const guides = store.getTopicsForChapter(chapter.id);
+  const animations = store.getAnimationsForChapter(chapter.id);
   const showTranslationNotice = language !== 'en' && !store.chapterTranslationsVerified;
 
   return (
@@ -74,6 +75,23 @@ export default function ChapterScreen() {
               </Text>
             </View>
           </Card>
+        )}
+
+        {animations.length > 0 && (
+          <Section title={t('chapter.animations')}>
+            {animations.map((animation) => (
+              <ListRow
+                key={animation.id}
+                icon="play_circle"
+                iconColor={style.main}
+                iconBackground={style.soft}
+                title={L(animation.title)}
+                subtitle={L(animation.summary)}
+                onPress={() => router.push({ pathname: '/animation/[animationId]', params: { animationId: animation.id } })}
+                testID={`animation-row-${animation.id}`}
+              />
+            ))}
+          </Section>
         )}
 
         {guides.length === 0 ? (

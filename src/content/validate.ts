@@ -8,7 +8,7 @@
  *
  * This is pure TypeScript (no React, no files), so it runs the same in Jest and in the app.
  */
-import type { Chapter, LocalizedText, Question, Subject, SubjectsFile, TopicContent } from './schema';
+import type { Animation, Chapter, LocalizedText, Question, Subject, SubjectsFile, TopicContent } from './schema';
 
 /** Languages other than English that content can be translated into. */
 export type TranslationLanguage = 'kn' | 'hi';
@@ -29,6 +29,7 @@ export function validateContent(
   subjectsFile: SubjectsFile,
   topics: TopicContent[],
   chapters: Chapter[],
+  animations: Animation[] = [],
 ): ContentIssue[] {
   const issues: ContentIssue[] = [];
   const subjectsById = new Map<string, Subject>();
@@ -42,6 +43,7 @@ export function validateContent(
 
   issues.push(...validateChapters(chapters, subjectsById));
   const chaptersById = new Map(chapters.map((c) => [c.id, c]));
+  issues.push(...validateAnimations(animations, chaptersById));
 
   const seenTopicIds = new Set<string>();
   for (const topic of topics) {
@@ -86,6 +88,23 @@ export function validateChapters(chapters: Chapter[], subjectsById: Map<string, 
   });
   subjectsById.forEach((subject) => {
     if (!numbersBySubject.has(subject.id)) add('chapters', `Subject "${subject.id}" has no chapters`);
+  });
+  return issues;
+}
+
+/** Animation rules: known chapter, ID built from the chapter ID, no duplicates. */
+export function validateAnimations(animations: Animation[], chaptersById: Map<string, Chapter>): ContentIssue[] {
+  const issues: ContentIssue[] = [];
+  const seen = new Set<string>();
+  animations.forEach((animation, i) => {
+    const path = `animations[${i}]`;
+    const add = (where: string, message: string) => issues.push({ severity: 'error', path: `${path}.${where}`, message });
+    if (seen.has(animation.id)) add('id', `Duplicate animation "${animation.id}"`);
+    seen.add(animation.id);
+    if (!chaptersById.has(animation.chapterId)) add('chapterId', `Unknown chapter "${animation.chapterId}"`);
+    if (!animation.id.startsWith(`${animation.chapterId}-anim`)) {
+      add('id', `Animation ID must start with "${animation.chapterId}-anim"`);
+    }
   });
   return issues;
 }

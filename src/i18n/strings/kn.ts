@@ -66,6 +66,19 @@ export const kn: Record<StringKey, string> = {
   'chapter.notFound.title': 'ಅಧ್ಯಾಯ ಸಿಗಲಿಲ್ಲ',
   'chapter.notFound.message': 'ಈ ಅಧ್ಯಾಯ ಪ್ರಸ್ತುತ ಪಠ್ಯಕ್ರಮದಲ್ಲಿ ಇಲ್ಲ.',
 
+  'animation.step': 'ಹಂತ {n} / {total}',
+  'animation.previous': 'ಹಿಂದಿನದು',
+  'animation.next': 'ಮುಂದಿನದು',
+  'animation.restart': 'ಮತ್ತೆ ಆರಂಭಿಸಿ',
+  'animation.badge': 'ಅನಿಮೇಷನ್',
+  'animation.count.one': '1 ಅನಿಮೇಷನ್',
+  'animation.count.other': '{count} ಅನಿಮೇಷನ್‌ಗಳು',
+  'animation.translationNotice':
+    'ಕನ್ನಡ ಮತ್ತು ಹಿಂದಿ ವಿವರಣೆಗಳು ಹಾಗೂ ಹೆಸರುಗಳನ್ನು ಈ ಆ್ಯಪ್‌ಗಾಗಿ ಬರೆಯಲಾಗಿದೆ. ಅವುಗಳನ್ನು ಇನ್ನೂ ಒಬ್ಬ ಶಿಕ್ಷಕರು ಪರಿಶೀಲಿಸುತ್ತಿದ್ದಾರೆ.',
+  'animation.notFound.title': 'ಅನಿಮೇಷನ್ ಸಿಗಲಿಲ್ಲ',
+  'animation.notFound.message': 'ಈ ಅನಿಮೇಷನ್ ಅನ್ನು ತೆಗೆದುಹಾಕಿರಬಹುದು.',
+  'chapter.animations': 'ಅನಿಮೇಷನ್‌ಗಳು',
+
   'prepare.title': 'ಪಾಠದ ಸಿದ್ಧತೆ',
   'prepare.expandAll': 'ಎಲ್ಲಾ ಭಾಗಗಳನ್ನು ತೆರೆಯಿರಿ',
   'prepare.collapseAll': 'ಎಲ್ಲಾ ಭಾಗಗಳನ್ನು ಮುಚ್ಚಿರಿ',

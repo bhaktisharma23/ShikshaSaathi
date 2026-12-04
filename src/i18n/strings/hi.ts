@@ -66,6 +66,19 @@ export const hi: Record<StringKey, string> = {
   'chapter.notFound.title': 'अध्याय नहीं मिला',
   'chapter.notFound.message': 'यह अध्याय वर्तमान पाठ्यक्रम में नहीं है।',
 
+  'animation.step': 'चरण {n} / {total}',
+  'animation.previous': 'पिछला',
+  'animation.next': 'अगला',
+  'animation.restart': 'फिर से शुरू करें',
+  'animation.badge': 'एनिमेशन',
+  'animation.count.one': '1 एनिमेशन',
+  'animation.count.other': '{count} एनिमेशन',
+  'animation.translationNotice':
+    'कन्नड़ और हिन्दी विवरण व नाम इस ऐप के लिए लिखे गए हैं और अभी एक शिक्षक द्वारा जाँचे जा रहे हैं।',
+  'animation.notFound.title': 'एनिमेशन नहीं मिला',
+  'animation.notFound.message': 'हो सकता है यह एनिमेशन हटा दिया गया हो।',
+  'chapter.animations': 'एनिमेशन',
+
   'prepare.title': 'पाठ की तैयारी',
   'prepare.expandAll': 'सभी भाग खोलें',
   'prepare.collapseAll': 'सभी भाग बंद करें',

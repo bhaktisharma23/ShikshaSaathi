@@ -66,6 +66,19 @@ export const en = {
   'chapter.notFound.title': 'Chapter not found',
   'chapter.notFound.message': 'This chapter is not in the current syllabus.',
 
+  'animation.step': 'Step {n} of {total}',
+  'animation.previous': 'Previous',
+  'animation.next': 'Next',
+  'animation.restart': 'Start again',
+  'animation.badge': 'Animation',
+  'animation.count.one': '1 animation',
+  'animation.count.other': '{count} animations',
+  'animation.translationNotice':
+    'The Kannada and Hindi captions and labels were written for this app and are still being checked by a teacher.',
+  'animation.notFound.title': 'Animation not found',
+  'animation.notFound.message': 'This animation may have been removed.',
+  'chapter.animations': 'Animations',
+
   'prepare.title': 'Lesson preparation',
   'prepare.expandAll': 'Open all sections',
   'prepare.collapseAll': 'Close all sections',

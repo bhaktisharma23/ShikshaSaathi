@@ -109,6 +109,41 @@ export const ChaptersFile = z.strictObject({
 });
 export type ChaptersFile = z.infer<typeof ChaptersFile>;
 
+// ---------- animations.json ----------
+
+/** Which animated scene (drawn in code, see src/features/animations/scenes) an animation uses. */
+export const SceneKey = z.enum(['fractions', 'magnets', 'globe-map']);
+export type SceneKey = z.infer<typeof SceneKey>;
+
+export const AnimationStep = z.strictObject({
+  /** Shown under the animation and read aloud by TalkBack. */
+  caption: LocalizedText,
+});
+export type AnimationStep = z.infer<typeof AnimationStep>;
+
+/**
+ * An animated explainer for one chapter. The moving pictures are code; all words
+ * (captions and on-screen labels) live here so they can be translated and checked.
+ */
+export const Animation = z.strictObject({
+  id: id(/^[a-z]+-ch\d{2}-anim\d+$/, 'sci-ch04-anim1'),
+  chapterId: nonEmpty,
+  scene: SceneKey,
+  title: LocalizedText,
+  summary: LocalizedText,
+  steps: z.array(AnimationStep).min(1),
+  /** Words drawn inside the animation, keyed by the name the scene uses (e.g. "equator"). */
+  labels: z.record(z.string(), LocalizedText),
+});
+export type Animation = z.infer<typeof Animation>;
+
+export const AnimationsFile = z.strictObject({
+  /** False until a teacher has checked the Kannada and Hindi captions and labels. */
+  translationsVerified: z.boolean(),
+  animations: z.array(Animation),
+});
+export type AnimationsFile = z.infer<typeof AnimationsFile>;
+
 // ---------- meta.json ----------
 
 export const ContentStatus = z.enum(['draft', 'curriculum_verified', 'pedagogy_reviewed', 'published']);
